@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import './App.css'
+import './assets/fonts/fonts.css'
 import CollectionPage from './CollectionPage';
 
 type Categories = string[];
 
-const SCRIPT_URL = import.meta.env.VITE_SCRIPT_URL;
 const API_TOKEN = import.meta.env.VITE_API_TOKEN;
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwy_aoEs_sUGgcbLiXg_7vcDth2oSDQQ3hERbVbsAz6DAKxFcam0omG6Z_RDtIqF0SX/exec";
+const GOOGLE_SCRIPT_URL = import.meta.env.VITE_SCRIPT_URL;
+console.log(GOOGLE_SCRIPT_URL);
+
 
 export default function App() {
   // Se è null mostri la Home, se ha un valore (es. "carte") mostri la pagina della collezione
@@ -18,7 +20,7 @@ export default function App() {
   useEffect(() => {
     async function getCategories() {
       try {
-        const response = await fetch(`${APPS_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&action=categories`); //no store for prevent file update cache
+        const response = await fetch(`${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&action=categories`); //no store for prevent file update cache
         if (!response.ok) throw new Error("Errore di rete");
 
         const categories = (await response.json()) as Categories[];

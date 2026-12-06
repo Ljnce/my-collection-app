@@ -1,0 +1,8 @@
+.mya-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    .mya-cards__card {
+        border: 1px solid;
+    }
+}

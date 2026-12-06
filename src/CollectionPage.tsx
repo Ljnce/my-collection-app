@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import './CollectionPage.css'
 
 type MyCollectionData = {
   category: string;
@@ -17,7 +18,7 @@ type CollezionePageProps = {
 };
 
 const API_TOKEN = import.meta.env.VITE_API_TOKEN;
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwy_aoEs_sUGgcbLiXg_7vcDth2oSDQQ3hERbVbsAz6DAKxFcam0omG6Z_RDtIqF0SX/exec";
+const GOOGLE_SCRIPT_URL = import.meta.env.VITE_SCRIPT_URL;
 
 export default function CollectionPage({ category, onBack }: CollezionePageProps) {
   const [dati, setDati] = useState<MyCollectionData[]>([]);
@@ -30,8 +31,8 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
     async function getCollectionByCategory() {
       try {
         const url = category 
-        ? `${APPS_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&category=${encodeURIComponent(category)}` 
-        : `${APPS_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}`;    
+        ? `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&category=${encodeURIComponent(category)}` 
+        : `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}`;    
     
         const response = await fetch(url);
         if (!response.ok) throw new Error("Errore nel recupero dei dati dal foglio");
@@ -57,14 +58,19 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
   return (
     <>
       <button onClick={onBack}>← Torna alle categorie</button>
-      <h1>Categoria: {category}</h1>
-      <div>
+      <div className="mya-cards">
         {dati.map((item, index) => (
-          <div key={index}>
-            {item.photo && <img src={item.photo} alt={item.title} />}
-            <h3>{item.category} - {item.title}</h3>
-            <p>{item.description}</p>
-            <small>condition: {item.condition}</small>
+          <div key={index}
+            className="mya-cards__card"
+          >
+            <div className="mya-cards__card-wrapper">
+              {item.photo && <img src={item.photo} alt={item.title} />}
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              <small>condition: {item.condition}</small>
+              <p>paid:{item.paid}€</p>
+              <p>value:{item.value}€</p>
+              </div>
           </div>
         ))}
       </div>
