@@ -16,7 +16,7 @@ type CollezionePageProps = {
   onBack: () => void;
 };
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzShbcANwQwQSaA5WjSpBHVZPCYuYIFgOcxylrnG-zK4HB4XzUcOMr_4B9JLaLOWdal/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJre6pC9sosH2qtrrWDMN_jRFTt_0NAgEEFbgH13WWQzIYhhbBgokugaoNiYlOajI/exec";
 
 export default function CollectionPage({ category, onBack }: CollezionePageProps) {
   const [dati, setDati] = useState<MyCollectionData[]>([]);
@@ -32,7 +32,7 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
         ? `${APPS_SCRIPT_URL}?category=${encodeURIComponent(category)}` 
         : APPS_SCRIPT_URL;    
     
-        const response = await fetch(url, { cache: 'no-store' });
+        const response = await fetch(url);
         if (!response.ok) throw new Error("Errore nel recupero dei dati dal foglio");
     
         const data: MyCollectionData[] = await response.json();

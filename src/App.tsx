@@ -2,19 +2,9 @@ import React, { useEffect, useState } from 'react';
 import './App.css'
 import CollectionPage from './CollectionPage';
 
-type MyCollectionData = {
-  category: string;
-  condition: string;
-  description: string;
-  paid: string;
-  photo: string;
-  title: string;
-  value: string;
-};
-
 type Categories = string[];
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwU_lfk54pIioVUq0cqEIL150eGs1wHTAbXhoxHsH_-3cC10-x7uqO5IglwJ2-OK7MG/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJre6pC9sosH2qtrrWDMN_jRFTt_0NAgEEFbgH13WWQzIYhhbBgokugaoNiYlOajI/exec";
 
 export default function App() {
   // Se è null mostri la Home, se ha un valore (es. "carte") mostri la pagina della collezione
@@ -26,7 +16,7 @@ export default function App() {
   useEffect(() => {
     async function getCategories() {
       try {
-        const response = await fetch(`${APPS_SCRIPT_URL}?action=categories`, { cache: 'no-store' }); //no store for prevent file update cache
+        const response = await fetch(`${APPS_SCRIPT_URL}?action=categories`); //no store for prevent file update cache
         if (!response.ok) throw new Error("Errore di rete");
 
         const categories = (await response.json()) as Categories[];
