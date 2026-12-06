@@ -7,8 +7,6 @@ type Categories = string[];
 
 const API_TOKEN = import.meta.env.VITE_API_TOKEN;
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_SCRIPT_URL;
-console.log(GOOGLE_SCRIPT_URL);
-
 
 export default function App() {
   // Se è null mostri la Home, se ha un valore (es. "carte") mostri la pagina della collezione
