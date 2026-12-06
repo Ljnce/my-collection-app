@@ -16,7 +16,8 @@ type CollezionePageProps = {
   onBack: () => void;
 };
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJre6pC9sosH2qtrrWDMN_jRFTt_0NAgEEFbgH13WWQzIYhhbBgokugaoNiYlOajI/exec";
+const API_TOKEN = import.meta.env.VITE_API_TOKEN;
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwy_aoEs_sUGgcbLiXg_7vcDth2oSDQQ3hERbVbsAz6DAKxFcam0omG6Z_RDtIqF0SX/exec";
 
 export default function CollectionPage({ category, onBack }: CollezionePageProps) {
   const [dati, setDati] = useState<MyCollectionData[]>([]);
@@ -29,8 +30,8 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
     async function getCollectionByCategory() {
       try {
         const url = category 
-        ? `${APPS_SCRIPT_URL}?category=${encodeURIComponent(category)}` 
-        : APPS_SCRIPT_URL;    
+        ? `${APPS_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&category=${encodeURIComponent(category)}` 
+        : `${APPS_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}`;    
     
         const response = await fetch(url);
         if (!response.ok) throw new Error("Errore nel recupero dei dati dal foglio");
