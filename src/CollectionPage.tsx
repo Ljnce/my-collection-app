@@ -45,7 +45,6 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
   const open = (e) => {
     const target = e.currentTarget;
     target.classList.toggle('open')
-    
   }
 
   useEffect(() => {
