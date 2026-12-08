@@ -49,13 +49,15 @@ export default function App() {
 
   return (
     <>
-      <h1>Collection</h1>
-      <div>
-        {categories.map((category, index) => (
-          <div key={index}>
-            <button onClick={() => setSelectedCategory(category)}>{category}</button>
-          </div>
-        ))}
+      <div className="mya-categories">
+        <h1>Collection</h1>
+        <div className="mya-categories__list">
+          {categories.map((category, index) => (
+            <div key={index}>
+              <button onClick={() => setSelectedCategory(category)}>{category}</button>
+            </div>
+          ))}
+        </div>
       </div>
     </>
   );

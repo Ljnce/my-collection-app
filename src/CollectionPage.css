@@ -1,8 +1,95 @@
+/* :root {
+    interpolate-size: allow-keywords;
+} */
+
+#root {
+    --cards-gap: 24px;
+}
+
 .mya-cards {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: var(--cards-gap, 24px);
 
     .mya-cards__card {
-        border: 1px solid;
+        background: rgba(255, 255, 255, 0.60);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--secondary-color);
+        box-shadow: 0 8px 32px color-mix(in srgb, var(--secondary-color) 15%, transparent);
+
+        .mya-cards__card-wrapper {
+            padding: var(--cards-gap, 24px);
+        }
+
+        .mya-cards__card-inner {
+            display: flex;
+            flex-direction: column;
+            gap: calc(var(--cards-gap, 24px) / 2);
+        }
+
+        h2 {
+
+        }
+
+        h3 {
+            width: fit-content;
+            background-color: black;
+            color: #fff;
+            font-weight: 500;
+            padding: 8px;
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+        p span {
+            font-weight: 600;
+        }
     }
+}
+
+.mya-total-prices {
+    --total-prices-gap: 8px;
+    /* width: 60px; */
+    max-width: 60px;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--total-prices-gap, 8px);
+    position: fixed;
+    bottom: var(--body-padding, 16px);
+    right: var(--body-padding, 16px);
+    background-color: white;
+    border: 1px solid var(--primary-color);
+    padding: var(--total-prices-gap, 8px);
+    box-shadow: 0px 0px 1px 1px var(--primary-color);
+    animation: pulse-animation 2s infinite;
+    transition: max-width 0.3s linear;
+    overflow: hidden;
+    
+    .mya-total-prices__paid,
+    .mya-total-prices__value {
+        display: block;
+        font-weight: 700;
+        color: transparent;
+        transition: color 0.3s linear;
+        white-space: nowrap;
+    }
+}
+
+.mya-total-prices.open {
+    max-width: 300px;
+    /* width: auto; */
+
+    .mya-total-prices__paid,
+    .mya-total-prices__value {
+        color: #000;
+    }
+}
+
+@keyframes pulse-animation {
+    0% { box-shadow: 0 0 0 0px var(--primary-color); }
+    100% { box-shadow: 0 0 0 10px rgba(0, 0, 0, 0); }
 }

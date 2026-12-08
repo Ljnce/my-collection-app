@@ -5,8 +5,12 @@ type MyCollectionData = {
   category: string;
   condition: string;
   description: string;
+  grade?: string;
   paid: string;
   photo: string;
+  quantity: string;
+  release: string;
+  serie: string;
   title: string;
   value: string;
 };
@@ -22,11 +26,37 @@ const GOOGLE_SCRIPT_URL = import.meta.env.VITE_SCRIPT_URL;
 
 export default function CollectionPage({ category, onBack }: CollezionePageProps) {
   const [dati, setDati] = useState<MyCollectionData[]>([]);
+  const [totalPrices, setTotalPrices] =  useState<object>({});
   const [loading, setLoading] = useState<boolean>(true);
   const [errore, setErrore] = useState<string | null>(null);
 
+  const formatted = new Intl.DateTimeFormat("it-IT", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    timeZone: "Europe/Rome"
+  });
+
+  const cleanDate = (data) => {
+    const date = new Date(data.replace(/\s*\(.*\)$/, ""));
+    return formatted.format(date);
+  }
+  
+  const open = (e) => {
+    const target = e.currentTarget;
+    target.classList.toggle('open')
+    
+  }
+
   useEffect(() => {
     setLoading(true);
+
+    const getTotalPrices = (data) => {                        
+      return {
+        paid: data.reduce((acc, dato) => acc + +dato.paid, 0),
+        value: data.reduce((acc, dato) => acc + +dato.value, 0),
+      }
+    }
 
     async function getCollectionByCategory() {
       try {
@@ -39,6 +69,8 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
     
         const data: MyCollectionData[] = await response.json();
         setDati(data);
+        setTotalPrices(getTotalPrices(data));
+
         setLoading(false);
         return data;
       } catch (err) {
@@ -50,6 +82,7 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
     }
     
     getCollectionByCategory();
+
   }, [category]); // Si riattiva in automatico se cambia la categoria
 
   if (loading) return <p>Caricamento in corso...</p>;
@@ -57,22 +90,32 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
 
   return (
     <>
-      <button onClick={onBack}>← Torna alle categorie</button>
+      <button onClick={onBack}>← Back to categories</button>
       <div className="mya-cards">
         {dati.map((item, index) => (
           <div key={index}
             className="mya-cards__card"
           >
             <div className="mya-cards__card-wrapper">
-              {item.photo && <img src={item.photo} alt={item.title} />}
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              <small>condition: {item.condition}</small>
-              <p>paid:{item.paid}€</p>
-              <p>value:{item.value}€</p>
+              <div className="mya-cards__card-inner">
+                {item.photo && <img src={item.photo} alt={item.title} />}
+                <h2>{item.serie}</h2>
+                <h3>- {item.title} -</h3>
+                <small>Release date: {cleanDate(item.release)}</small>
+                <p>{item.description}</p>
+                <p><span>Paid:</span> {item.paid}€</p>
+                <p><span>Value:</span> {item.value}€</p>
+                <p><span>Condition:</span> {item.condition}</p>
+                <p><span>Quantity:</span> {item.quantity}</p>
+                {item.grade && <p><span>Grade:</span> {item.grade}</p>}
               </div>
+            </div>
           </div>
         ))}
+      </div>
+      <div className="mya-total-prices" onClick={open}>
+        <p><span className="mya-total-prices__paid">Total paid {totalPrices.paid} €</span></p>
+        <p><span className="mya-total-prices__value">Total amount {totalPrices.value} €</span></p>
       </div>
     </>
   );
