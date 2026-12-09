@@ -47,6 +47,11 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
     target.classList.toggle('open')
   }
 
+  const showDescription = (e) => {
+    const target = e.currentTarget;
+    target.classList.toggle('open')
+  }
+
   useEffect(() => {
     setLoading(true);
 
@@ -93,20 +98,26 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
       <div className="mya-cards">
         {dati.map((item, index) => (
           <div key={index}
+            onClick={showDescription}
             className="mya-cards__card"
+            style={{"--card-index": index} as React.CSSProperties}
           >
             <div className="mya-cards__card-wrapper">
               <div className="mya-cards__card-inner">
-                {item.photo && <img src={item.photo} alt={item.title} />}
-                <h2>{item.serie}</h2>
-                <h3>- {item.title} -</h3>
-                <small>Release date: {cleanDate(item.release)}</small>
-                <p>{item.description}</p>
-                <p><span>Paid:</span> {item.paid}€</p>
-                <p><span>Value:</span> {item.value}€</p>
-                <p><span>Condition:</span> {item.condition}</p>
-                <p><span>Quantity:</span> {item.quantity}</p>
-                {item.grade && <p><span>Grade:</span> {item.grade}</p>}
+                <div className="mya-cards__card-title">
+                  <h2>{item.serie}</h2>
+                  <h3>- {item.title} -</h3>
+                </div>
+                <div className="mya-cards__card-description">
+                  {item.photo && <img src={item.photo} alt={item.title} />}
+                  <small>Release date: {cleanDate(item.release)}</small>
+                  <p>{item.description}</p>
+                  <p><span>Paid:</span> {item.paid}€</p>
+                  <p><span>Value:</span> {item.value}€</p>
+                  <p><span>Condition:</span> {item.condition}</p>
+                  <p><span>Quantity:</span> {item.quantity}</p>
+                  {item.grade && <p><span>Grade:</span> {item.grade}</p>}
+                </div>
               </div>
             </div>
           </div>

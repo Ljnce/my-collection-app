@@ -1,6 +1,8 @@
-/* :root {
-    interpolate-size: allow-keywords;
-} */
+@supports (interpolate-size: allow-keywords) {
+    :root {
+        interpolate-size: allow-keywords;
+    }
+}
 
 #root {
     --cards-gap: 24px;
@@ -12,6 +14,8 @@
     grid-gap: var(--cards-gap, 24px);
 
     .mya-cards__card {
+        animation: fade-in 2s ease backwards;
+        animation-delay: calc(var(--formatted-card-index, 0) * 300ms);
         background: rgba(255, 255, 255, 0.60);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
@@ -26,6 +30,13 @@
             display: flex;
             flex-direction: column;
             gap: calc(var(--cards-gap, 24px) / 2);
+            overflow-y: hidden;
+        }
+
+        .mya-cards__card-title {}
+
+        .mya-cards__card-description {
+            opacity: 0;
         }
 
         & h3 {
@@ -42,6 +53,12 @@
 
         & p span {
             font-weight: 600;
+        }
+    }
+
+    .mya-cards__card.open {
+        .mya-cards__card-description {
+            opacity: 1;
         }
     }
 }
@@ -62,7 +79,7 @@
     padding: var(--total-prices-gap, 8px);
     box-shadow: 0px 0px 1px 1px var(--primary-color);
     animation: pulse-animation 2s infinite;
-    transition: max-width 0.3s linear;
+    transition: max-width 300ms linear;
     overflow: hidden;
     
     .mya-total-prices__paid,
@@ -70,7 +87,7 @@
         display: block;
         font-weight: 700;
         color: transparent;
-        transition: color 0.3s linear;
+        transition: color 300ms linear;
         white-space: nowrap;
     }
 }
@@ -88,4 +105,74 @@
 @keyframes pulse-animation {
     0% { box-shadow: 0 0 0 0px var(--primary-color); }
     100% { box-shadow: 0 0 0 10px rgba(0, 0, 0, 0); }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@supports (interpolate-size: allow-keywords) {
+    .mya-cards__card-description {
+        height: 0;
+        transition: height 300ms linear,
+            opacity 300ms linear;
+    }
+
+    .mya-cards__card.open {
+        .mya-cards__card-description {
+            height: auto;
+        }
+    }
+}
+
+@supports not (interpolate-size: allow-keywords) {
+    .mya-cards__card-description {
+        max-height: 0;
+        transition: max-height 300ms linear,
+            opacity 300ms linear;
+    }
+
+    .mya-cards__card.open {
+        .mya-cards__card-description {
+            max-height: 300px;
+        }
+    }
+}
+
+/* 
+    Cards animation with new sibiling index
+    that set an integer
+*/
+@supports (z-index: sibling-index()) {
+    .mya-cards__card {
+        --formatted-card-index: calc(sibling-index() - 1);
+    }
+}
+
+/* 
+    Fallback cards animation with css variaible
+    setted in the HTML
+*/
+@supports not (z-index: sibling-index()) {
+    .mya-cards__card {
+        --formatted-card-index: var(--card-index, 0)
+    }
+}
+
+/* 
+    If no browser animation
+*/
+@media (prefers-reduced-motion: reduce) {
+    .mya-cards__card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
 }
