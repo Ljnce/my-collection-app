@@ -14,9 +14,10 @@
     display: grid;
     grid-template-columns: repeat(1, 1fr);
     grid-gap: var(--cards-gap, 24px);
+    padding: var(--body-padding, 16px);
 
     .mya-cards__card {
-        --card-padding: 18px;
+        --card-padding: 16px;
         --card-elements-gap: 10px;
         animation: fade-in var(--transitions-timing, 300ms) var(--trantisions-timing-function) backwards;
         animation-delay: calc(var(--formatted-card-index, 0) * 300ms);
@@ -28,7 +29,7 @@
         border-radius: 8px;
 
         .mya-cards__card-wrapper {
-            padding: var(--card-padding, 18px);
+            padding: var(--card-padding, 16px);
         }
 
         .mya-cards__card-inner {
@@ -113,43 +114,60 @@
 }
 
 .mya-total-prices {
+    --total-prices-bk-color: rgba(255, 255, 255, 1);
     --total-prices-gap: 8px;
-    height: 60px;
+    --total-prices-height: 60px;
+    height: var(--total-prices-height, 60px);
     display: flex;
     flex-direction: column;
     gap: var(--total-prices-gap, 8px);
     position: fixed;
-    center: 0;
+    bottom: 0;
     left: 0;
     right: 0;
-    background-color: rgba(255, 255, 255, 0.6);
+    background-color: var(--total-prices-bk-color, rgba(255, 255, 255, 1));
     border-style: solid hidden hidden hidden;
-    border-width: 1px;
-    border-color: var(--primary-color);
-    padding: var(--total-prices-gap, 8px);
-    box-shadow: 0px 0px 1px 1px var(--primary-color);
-    animation: pulse-animation 2s infinite;
-    overflow: hidden;
+    border-width: 3px;
+    border-color: var(--secondary-color);
+    transform: translateY(var(--total-prices-height, 60px));
+    transition: transform 300ms linear;
+
+    .mya-total-prices__icon {
+        width: 50px;
+        height: auto;
+        aspect-ratio: 1/1;
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translate(-50%, -100%);
+        background-color: var(--total-prices-bk-color, rgba(255, 255, 255, 1));
+        border-style: solid solid hidden solid;
+        border-width: 3px;
+        border-color: var(--secondary-color);
+        box-shadow: 0px 0px 1px 1px var(--secondary-color);
+        animation: pulse-animation 2s infinite;
+    }
+
+    .mya-total-prices__inner {
+        padding: var(--total-prices-gap, 8px);
+    }
     
     .mya-total-prices__paid,
     .mya-total-prices__value {
         display: block;
         font-weight: 700;
-        color: transparent;
+        color: #000;
         transition: color 300ms linear;
         white-space: nowrap;
     }
 }
 
 .mya-total-prices.open {
-    .mya-total-prices__paid,
-    .mya-total-prices__value {
-        color: #000;
-    }
+    transform: translateY(0);
 }
 
 @keyframes pulse-animation {
-    0% { box-shadow: 0 0 0 0px var(--primary-color); }
+    0% { box-shadow: 0 0 0 0px var(--secondary-color); }
     100% { box-shadow: 0 0 0 10px rgba(0, 0, 0, 0); }
 }
 

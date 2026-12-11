@@ -30,7 +30,6 @@
 
 body {
   margin: 0;
-  padding: var(--body-padding, 16px);
   min-height: 100svh;
 }
 

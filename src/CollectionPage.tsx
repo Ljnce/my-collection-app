@@ -46,7 +46,8 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
   
   const open = (e) => {
     const target = e.currentTarget;
-    target.classList.toggle('open')
+    const parent = target.closest('.mya-total-prices');
+    parent.classList.toggle('open')
   }
 
   const showDescription = (e) => {
@@ -131,7 +132,8 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
           </div>
         ))}
       </div>
-      <div className="mya-total-prices" onClick={open}>
+      <div className="mya-total-prices">
+        <span className="mya-total-prices__icon"  onClick={open}></span>
         <div className="mya-total-prices__inner">
           <p><span className="mya-total-prices__paid">Total paid {totalPrices.paid} €</span></p>
           <p><span className="mya-total-prices__value">Total amount {totalPrices.value} €</span></p>
