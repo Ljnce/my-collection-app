@@ -9,46 +9,92 @@
 }
 
 .mya-cards {
+    --transitions-timing: 600ms;
+    --trantisions-timing-function: cubic-bezier(0.25, 0.5, 0.75, 1);
     display: grid;
     grid-template-columns: repeat(1, 1fr);
     grid-gap: var(--cards-gap, 24px);
 
     .mya-cards__card {
-        animation: fade-in 2s ease backwards;
+        --card-padding: 18px;
+        --card-elements-gap: 10px;
+        animation: fade-in var(--transitions-timing, 300ms) var(--trantisions-timing-function) backwards;
         animation-delay: calc(var(--formatted-card-index, 0) * 300ms);
         background: rgba(255, 255, 255, 0.60);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         border: 1px solid var(--secondary-color);
         box-shadow: 0 8px 32px color-mix(in srgb, var(--secondary-color) 15%, transparent);
+        border-radius: 8px;
 
         .mya-cards__card-wrapper {
-            padding: var(--cards-gap, 24px);
+            padding: var(--card-padding, 18px);
         }
 
         .mya-cards__card-inner {
             display: flex;
             flex-direction: column;
-            gap: calc(var(--cards-gap, 24px) / 2);
+            gap: var(--card-elements-gap, 10px);
             overflow-y: hidden;
         }
 
-        .mya-cards__card-title {}
+        .mya-cards__card-top {
+            display: flex;
+            flex-direction: column;
+            gap: var(--card-elements-gap, 10px);
+        }
 
-        .mya-cards__card-description {
-            opacity: 0;
+        .mya-cards__card-center {
+            .mya-cards__card-center-inner {
+                display: flex;
+                flex-direction: column;
+                gap: var(--card-elements-gap, 10px);
+            }
+        }
+
+        .mya-cards__card-bottom {
+        }
+
+        & h2,
+        & h3 {
+            text-align: left;
+        }
+
+        small {
+            display: block;
+            text-align: right;
+        }
+
+        & h2 {
+            font-size: 20px;
+
+            span {
+                font-size: 14px;
+                font-weight: 200;
+            }
         }
 
         & h3 {
             width: fit-content;
-            background-color: black;
-            color: #fff;
+            background-color: var(--secondary-color);
+            border-radius: 4px;
+            color: #000;
+            font-size: 12px;
             font-weight: 500;
             padding: 8px;
+
+            span {
+                margin-left: 8px;
+            }
         }
 
         & p {
+            --paragraph-transition-duration: 600ms;
+            --paragraph-transtdelay-delay--in: calc((var(--transitions-timing, 300ms) - var(--paragraph-transition-duration, 300ms)));
+            --paragraph-transtdelay-delay--out: calc(var(--paragraphs-length, 1) - 1 - var(--paragraph-index, 0));
             font-size: 16px;
+            opacity: 0;
+            transition: opacity var(--paragraph-transition-duration) linear calc(var(--paragraph-transtdelay-delay--out) * (var(--paragraph-transtdelay-delay--in) / max(1, var(--paragraphs-length, 1) - 1)));
         }
 
         & p span {
@@ -57,29 +103,32 @@
     }
 
     .mya-cards__card.open {
-        .mya-cards__card-description {
-            opacity: 1;
+        .mya-cards__card-center {
+            & p {
+                opacity: 1;
+                transition: opacity var( --paragraph-transition-duration, 150ms) linear calc(var(--paragraph-index, 0) * (var(--paragraph-transtdelay-delay--in) / max(1, var(--paragraphs-length, 1) - 1)));         
+            }
         }
     }
 }
 
 .mya-total-prices {
     --total-prices-gap: 8px;
-    /* width: 60px; */
-    max-width: 60px;
     height: 60px;
     display: flex;
     flex-direction: column;
     gap: var(--total-prices-gap, 8px);
     position: fixed;
-    bottom: var(--body-padding, 16px);
-    right: var(--body-padding, 16px);
-    background-color: white;
-    border: 1px solid var(--primary-color);
+    center: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-style: solid hidden hidden hidden;
+    border-width: 1px;
+    border-color: var(--primary-color);
     padding: var(--total-prices-gap, 8px);
     box-shadow: 0px 0px 1px 1px var(--primary-color);
     animation: pulse-animation 2s infinite;
-    transition: max-width 300ms linear;
     overflow: hidden;
     
     .mya-total-prices__paid,
@@ -93,9 +142,6 @@
 }
 
 .mya-total-prices.open {
-    max-width: 300px;
-    /* width: auto; */
-
     .mya-total-prices__paid,
     .mya-total-prices__value {
         color: #000;
@@ -119,29 +165,33 @@
 }
 
 @supports (interpolate-size: allow-keywords) {
-    .mya-cards__card-description {
+    .mya-cards__card-center {
         height: 0;
-        transition: height 300ms linear,
-            opacity 300ms linear;
+        transition: height var(--transitions-timing, 300ms) var(--trantisions-timing-function, cubic-bezier(0.22, 1, 0.36, 1));
     }
 
     .mya-cards__card.open {
-        .mya-cards__card-description {
+        .mya-cards__card-center {
             height: auto;
         }
     }
 }
 
 @supports not (interpolate-size: allow-keywords) {
-    .mya-cards__card-description {
-        max-height: 0;
-        transition: max-height 300ms linear,
-            opacity 300ms linear;
+    .mya-cards__card-center {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows var(--transitions-timing, 300ms) var(--trantisions-timing-function, cubic-bezier(0.22, 1, 0.36, 1));
+
+        .mya-cards__card-center-inner {
+            min-height: 0; /* Fondamentale per far chiudere il box a 0px */
+            overflow: hidden;
+        }
     }
 
     .mya-cards__card.open {
-        .mya-cards__card-description {
-            max-height: 300px;
+        .mya-cards__card-center {
+            grid-template-rows: 1fr;
         }
     }
 }
@@ -154,6 +204,12 @@
     .mya-cards__card {
         --formatted-card-index: calc(sibling-index() - 1);
     }
+
+    .mya-cards__card-center {
+        & p {
+            --paragraph-index: calc(sibling-index() - 1);
+        }
+    }
 }
 
 /* 
@@ -163,6 +219,12 @@
 @supports not (z-index: sibling-index()) {
     .mya-cards__card {
         --formatted-card-index: var(--card-index, 0)
+    }
+
+    .mya-cards__card-center {
+        & p {
+            --paragraph-index: var(--paragraph-index, 0)
+        }
     }
 }
 

@@ -5,12 +5,14 @@ type MyCollectionData = {
   category: string;
   condition: string;
   description: string;
+  lang: string;
   grade?: string;
   paid: string;
   photo: string;
   quantity: string;
   release: string;
   serie: string;
+  tag: string;
   title: string;
   value: string;
 };
@@ -95,7 +97,9 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
   return (
     <>
       <button onClick={onBack}>← Back to categories</button>
-      <div className="mya-cards">
+      <div className="mya-cards"
+       style={{"--paragraphs-length": 6} as React.CSSProperties}
+      >
         {dati.map((item, index) => (
           <div key={index}
             onClick={showDescription}
@@ -104,19 +108,23 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
           >
             <div className="mya-cards__card-wrapper">
               <div className="mya-cards__card-inner">
-                <div className="mya-cards__card-title">
-                  <h2>{item.serie}</h2>
-                  <h3>- {item.title} -</h3>
+                <div className="mya-cards__card-top">
+                  <h2>{item.title} <span>({item.lang})</span></h2>
+                  <h3>{item.serie} <span>{item.tag}</span></h3>
                 </div>
-                <div className="mya-cards__card-description">
-                  {item.photo && <img src={item.photo} alt={item.title} />}
+                <div className="mya-cards__card-center">
+                  <div className="mya-cards__card-center-inner">
+                    {item.photo && <img src={item.photo} alt={item.title} />}
+                    <p style={{"--paragraph-index": '0'} as React.CSSProperties}>{item.description}</p>
+                    <p style={{"--paragraph-index": '1'} as React.CSSProperties}><span>Paid:</span> {item.paid}€</p>
+                    <p style={{"--paragraph-index": '2'} as React.CSSProperties}><span>Value:</span> {item.value}€</p>
+                    <p style={{"--paragraph-index": '3'} as React.CSSProperties}><span>Condition:</span> {item.condition}</p>
+                    <p style={{"--paragraph-index": '4'} as React.CSSProperties}><span>Quantity:</span> {item.quantity}</p>
+                    {item.grade && <p style={{"--paragraph-index": '5'} as React.CSSProperties}><span>Grade:</span> {item.grade}</p>}
+                  </div>
+                </div>
+                <div className="mya-cards__card-bottom">
                   <small>Release date: {cleanDate(item.release)}</small>
-                  <p>{item.description}</p>
-                  <p><span>Paid:</span> {item.paid}€</p>
-                  <p><span>Value:</span> {item.value}€</p>
-                  <p><span>Condition:</span> {item.condition}</p>
-                  <p><span>Quantity:</span> {item.quantity}</p>
-                  {item.grade && <p><span>Grade:</span> {item.grade}</p>}
                 </div>
               </div>
             </div>
@@ -124,8 +132,10 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
         ))}
       </div>
       <div className="mya-total-prices" onClick={open}>
-        <p><span className="mya-total-prices__paid">Total paid {totalPrices.paid} €</span></p>
-        <p><span className="mya-total-prices__value">Total amount {totalPrices.value} €</span></p>
+        <div className="mya-total-prices__inner">
+          <p><span className="mya-total-prices__paid">Total paid {totalPrices.paid} €</span></p>
+          <p><span className="mya-total-prices__value">Total amount {totalPrices.value} €</span></p>
+        </div>
       </div>
     </>
   );
