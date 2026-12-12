@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import './App.css'
-import './assets/fonts/fonts.css'
 import CollectionPage from './CollectionPage';
 
 type Categories = string[];
