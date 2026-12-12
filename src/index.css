@@ -4,7 +4,7 @@
   --primary-color: #f28400;
   --secondary-color: #ffb84d;
   --body-padding: 16px;
-  font-family: "League Spartan", sans-serif;
+  font-family: "League Spartan", sans-serif !important;
 
   color-scheme: light dark;
   color: rgba(0, 0, 0, 1);

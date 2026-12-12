@@ -68,8 +68,8 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
     async function getCollectionByCategory() {
       try {
         const url = category 
-        ? `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&category=${encodeURIComponent(category)}` 
-        : `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}`;    
+          ? `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&category=${encodeURIComponent(category)}` 
+          : `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}`;    
     
         const response = await fetch(url);
         if (!response.ok) throw new Error("Errore nel recupero dei dati dal foglio");
@@ -111,7 +111,6 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
               <div className="mya-cards__card-inner">
                 <div className="mya-cards__card-top">
                   <h2>{item.title} <span>({item.lang})</span></h2>
-                  <h3>{item.serie} <span>{item.tag}</span></h3>
                 </div>
                 <div className="mya-cards__card-center">
                   <div className="mya-cards__card-center-inner">
@@ -125,6 +124,7 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
                   </div>
                 </div>
                 <div className="mya-cards__card-bottom">
+                  <h3>{item.serie} <span>{item.tag}</span></h3>
                   <small>Release date: {cleanDate(item.release)}</small>
                 </div>
               </div>
@@ -133,10 +133,14 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
         ))}
       </div>
       <div className="mya-total-prices">
-        <span className="mya-total-prices__icon"  onClick={open}></span>
+        <div className="mya-total-prices__icon" 
+          onClick={open}
+        >
+          <span></span>
+        </div>
         <div className="mya-total-prices__inner">
-          <p><span className="mya-total-prices__paid">Total paid {totalPrices.paid} €</span></p>
-          <p><span className="mya-total-prices__value">Total amount {totalPrices.value} €</span></p>
+          <p><span className="mya-total-prices__paid">Total paid: {totalPrices.paid} €</span></p>
+          <p><span className="mya-total-prices__value">Total amount: {totalPrices.value} €</span></p>
         </div>
       </div>
     </>

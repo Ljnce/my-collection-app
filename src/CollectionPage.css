@@ -5,7 +5,7 @@
 }
 
 #root {
-    --cards-gap: 24px;
+    --cards-gap: 18px;
 }
 
 .mya-cards {
@@ -13,11 +13,11 @@
     --trantisions-timing-function: cubic-bezier(0.25, 0.5, 0.75, 1);
     display: grid;
     grid-template-columns: repeat(1, 1fr);
-    grid-gap: var(--cards-gap, 24px);
-    padding: var(--body-padding, 16px);
+    grid-gap: var(--cards-gap, 18px);
+    padding: var(--body-padding, 12px);
 
     .mya-cards__card {
-        --card-padding: 16px;
+        --card-padding: 14px;
         --card-elements-gap: 10px;
         animation: fade-in var(--transitions-timing, 300ms) var(--trantisions-timing-function) backwards;
         animation-delay: calc(var(--formatted-card-index, 0) * 300ms);
@@ -29,7 +29,7 @@
         border-radius: 8px;
 
         .mya-cards__card-wrapper {
-            padding: var(--card-padding, 16px);
+            padding: var(--card-padding, 14px);
         }
 
         .mya-cards__card-inner {
@@ -37,12 +37,6 @@
             flex-direction: column;
             gap: var(--card-elements-gap, 10px);
             overflow-y: hidden;
-        }
-
-        .mya-cards__card-top {
-            display: flex;
-            flex-direction: column;
-            gap: var(--card-elements-gap, 10px);
         }
 
         .mya-cards__card-center {
@@ -54,11 +48,15 @@
         }
 
         .mya-cards__card-bottom {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
         }
 
         & h2,
         & h3 {
             text-align: left;
+            font-family: "League Spartan", sans-serif !important;
         }
 
         & small {
@@ -67,10 +65,9 @@
         }
 
         & h2 {
-            font-size: 20px;
+            font-size: 18px;
 
             & span {
-                font-size: 14px;
                 font-weight: 200;
             }
         }
@@ -114,56 +111,72 @@
 }
 
 .mya-total-prices {
-    --total-prices-bk-color: rgba(255, 255, 255, 1);
+    --total-prices-bk-color: rgba(0, 0, 0, 0.9);
     --total-prices-gap: 8px;
-    --total-prices-height: 60px;
+    --total-prices-height: 80px;
+    --total-price-transition-duration: 400ms;
+    --total-price-transition-timing-function: linear;
     height: var(--total-prices-height, 60px);
-    display: flex;
-    flex-direction: column;
-    gap: var(--total-prices-gap, 8px);
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    background-color: var(--total-prices-bk-color, rgba(255, 255, 255, 1));
+    background-color: var(--total-prices-bk-color, rgba(0, 0, 0, 1));
     border-style: solid hidden hidden hidden;
     border-width: 3px;
     border-color: var(--secondary-color);
+    box-shadow: 0px 0px 1px 1px var(--secondary-color);
+    animation: pulse-animation 2s infinite;
     transform: translateY(var(--total-prices-height, 60px));
-    transition: transform 300ms linear;
+    transition: transform var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear);
 
     .mya-total-prices__icon {
-        width: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 35px;
         height: auto;
         aspect-ratio: 1/1;
         position: absolute;
         left: 50%;
         top: 0;
         transform: translate(-50%, -100%);
-        background-color: var(--total-prices-bk-color, rgba(255, 255, 255, 1));
+        background-color: var(--total-prices-bk-color, rgba(0, 0, 0, 1));
         border-style: solid solid hidden solid;
         border-width: 3px;
         border-color: var(--secondary-color);
-        box-shadow: 0px 0px 1px 1px var(--secondary-color);
-        animation: pulse-animation 2s infinite;
+        border-radius: 10px 10px 0 0;
+
+        & span {
+            filter: invert(1);
+            font-size: 25px;
+            transition: transform var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear);
+        }
     }
 
     .mya-total-prices__inner {
-        padding: var(--total-prices-gap, 8px);
+        height: 100%;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        color: #fff;
     }
     
     .mya-total-prices__paid,
     .mya-total-prices__value {
         display: block;
         font-weight: 700;
-        color: #000;
-        transition: color 300ms linear;
-        white-space: nowrap;
     }
 }
 
 .mya-total-prices.open {
     transform: translateY(0);
+
+    .mya-total-prices__icon {
+        & span {
+            transform: rotate(180deg);
+        }
+    }
 }
 
 @keyframes pulse-animation {
