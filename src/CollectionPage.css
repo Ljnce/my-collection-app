@@ -6,16 +6,27 @@
 
 #root {
     --cards-gap: 18px;
+    --border-width: 2px;
 }
 
-.mya-sticky-button {
-    position: fixed;
-    top: 20px;
-    right: 20px;
+.mya-menu {
+    position: sticky;
+    top: 0;
     z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.7);
+    border-bottom: var(--border-width, 2px) solid var(--secondary-color);
+    padding: var(--body-padding, 12px);
 
-    & button {
-        background-color: #000;
+    .mya-menu__title {
+        font-size: 24px;
+    }
+
+    .mya-button {
+        background-color: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(4px);
     }
 }
 
@@ -27,9 +38,7 @@
     grid-gap: var(--cards-gap, 18px);
     padding: var(--body-padding, 12px);
 
-    .mya-cards__title {
-        color: #000 ;
-    }
+    .mya-cards__title {}
 
     .mya-cards__card {
         --card-padding: 14px;
@@ -39,8 +48,8 @@
         background-color: rgba(255, 255, 255, 0.6);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
-        border: 1px solid var(--primary-color);
-        box-shadow: 0 8px 32px color-mix(in srgb, var(--primary-color) 15%, transparent);
+        border: 1px solid var(--secondary-color);
+        box-shadow: 0 8px 32px color-mix(in srgb, var(--secondary-color) 15%, transparent);
         border-radius: 8px;
         color: #000;
 
@@ -70,7 +79,7 @@
         }
 
         & h2,
-        & h3 {
+        .mya-button {
             text-align: left;
         }
 
@@ -87,15 +96,9 @@
             }
         }
 
-        & h3 {
-            width: fit-content;
+        .mya-button {
             background-color: var(--secondary-color);
-            border-radius: 4px;
             color: #000;
-            border: 1px solid currentColor;
-            font-size: 12px;
-            font-weight: 500;
-            padding: 8px;
 
             & span {
                 margin-left: 8px;
@@ -106,7 +109,7 @@
             --paragraph-transition-duration: 600ms;
             --paragraph-transtdelay-delay--in: calc((var(--transitions-timing, 300ms) - var(--paragraph-transition-duration, 300ms)));
             --paragraph-transtdelay-delay--out: calc(var(--paragraphs-length, 1) - 1 - var(--paragraph-index, 0));
-            font-size: 16px;
+            font-size: 18px;
             opacity: 0;
             transition: opacity var(--paragraph-transition-duration) linear calc(var(--paragraph-transtdelay-delay--out) * (var(--paragraph-transtdelay-delay--in) / max(1, var(--paragraphs-length, 1) - 1)));
         }
@@ -127,7 +130,7 @@
 }
 
 .mya-total-prices {
-    --total-prices-bk-color: rgba(0, 0, 0, 0.9);
+    --total-prices-bk-color: rgba(0, 0, 0, 0.7);
     --total-prices-gap: 8px;
     --total-prices-height: 80px;
     --total-price-transition-duration: 400ms;
@@ -138,11 +141,10 @@
     left: 0;
     right: 0;
     background-color: var(--total-prices-bk-color, rgba(0, 0, 0, 1));
+    backdrop-filter: blur(8px);
     border-style: solid hidden hidden hidden;
-    border-width: 3px;
+    border-width: var(--border-width, 2px);
     border-color: var(--secondary-color);
-    box-shadow: 0px 0px 1px 1px var(--secondary-color);
-    animation: pulse-animation 2s infinite;
     transform: translateY(var(--total-prices-height, 60px));
     transition: transform var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear);
 
@@ -159,9 +161,11 @@
         transform: translate(-50%, -100%);
         background-color: var(--total-prices-bk-color, rgba(0, 0, 0, 1));
         border-style: solid solid hidden solid;
-        border-width: 3px;
+        border-width: var(--border-width, 2px);
         border-color: var(--secondary-color);
         border-radius: 10px 10px 0 0;
+        box-shadow: 0px 0px 1px 1px var(--secondary-color);
+        animation: pulse-animation 2s infinite;
 
         & span {
             filter: invert(1);

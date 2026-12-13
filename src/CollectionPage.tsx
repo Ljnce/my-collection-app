@@ -97,13 +97,13 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
 
   return (
     <>
-      <div className="mya-sticky-button">
-        <button onClick={onBack}>← Back to categories</button>
+      <div className="mya-menu">
+        <h1 className='mya-menu__title'>{category}</h1>
+        <button className='mya-button' onClick={onBack}>Back to categories</button>
       </div>
       <div className="mya-cards"
        style={{"--paragraphs-length": 6} as React.CSSProperties}
       >
-        <h1 className='mya-cards__title'>{category}</h1>
         {dati.map((item, index) => (
           <div key={index}
             onClick={showDescription}
@@ -127,7 +127,7 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
                   </div>
                 </div>
                 <div className="mya-cards__card-bottom">
-                  <h3>{item.serie} <span>{item.tag}</span></h3>
+                  <span className='mya-button'>{item.serie} <span>{item.tag}</span></span>
                   <small>Release date: {cleanDate(item.release)}</small>
                 </div>
               </div>
