@@ -1,12 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import './App.css'
 import CollectionPage from './CollectionPage';
-import logoMnc from './assets/mnc-logo-white.png';
+import blackLogoMnc from './assets/mnc-logo.png';
+import whiteLogoMnc from './assets/mnc-logo-white.png';
 
 type Categories = string[];
 
 const API_TOKEN = import.meta.env.VITE_API_TOKEN;
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_SCRIPT_URL;
+
+const lightColorScheme = window?.matchMedia('(prefers-color-scheme: light)');
+console.log(lightColorScheme);
+
 
 export default function App() {
   // Se è null mostri la Home, se ha un valore (es. "carte") mostri la pagina della collezione
@@ -58,7 +63,9 @@ export default function App() {
           ))}
         </div>
         <div className="mya-categories__logo">
-          <img src={logoMnc} alt="mnc-logo" />
+          <img src={lightColorScheme?.matches ? blackLogoMnc : whiteLogoMnc} 
+            alt="mnc-logo"
+          />
         </div>
       </div>
     </>

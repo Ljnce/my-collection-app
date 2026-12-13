@@ -88,10 +88,13 @@
 
         & small {
             display: block;
+            font-weight: 300;
             text-align: right;
         }
 
         & h2 {
+            background-color: rgba(255, 255, 255, 1);
+            display: inline-block;
             font-size: 18px;
 
             & span {
@@ -104,7 +107,7 @@
             color: #000;
 
             & span {
-                margin-left: 8px;
+                margin-left: 6px;
             }
         }
 
@@ -112,12 +115,13 @@
             --paragraph-transition-duration: 600ms;
             --paragraph-transtdelay-delay--in: calc((var(--transitions-timing, 300ms) - var(--paragraph-transition-duration, 300ms)));
             --paragraph-transtdelay-delay--out: calc(var(--paragraphs-length, 1) - 1 - var(--paragraph-index, 0));
-            font-size: 18px;
+            font-size: 16px;
             opacity: 0;
             transition: opacity var(--paragraph-transition-duration) linear calc(var(--paragraph-transtdelay-delay--out) * (var(--paragraph-transtdelay-delay--in) / max(1, var(--paragraphs-length, 1) - 1)));
         }
 
         & p span {
+            background-color: rgba(255, 255, 255, 1);
             font-weight: 600;
         }
     }
@@ -145,6 +149,7 @@
     right: 0;
     background-color: var(--total-prices-bk-color, rgba(0, 0, 0, 1));
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-style: solid hidden hidden hidden;
     border-width: var(--border-width, 2px);
     border-color: var(--secondary-color);
@@ -163,6 +168,8 @@
         top: 0;
         transform: translate(-50%, -100%);
         background-color: var(--total-prices-bk-color, rgba(0, 0, 0, 1));
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         border-style: solid solid hidden solid;
         border-width: var(--border-width, 2px);
         border-color: var(--secondary-color);
