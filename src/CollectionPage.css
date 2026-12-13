@@ -8,6 +8,17 @@
     --cards-gap: 18px;
 }
 
+.mya-sticky-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+
+    button {
+        background-color: #000;
+    }
+}
+
 .mya-cards {
     --transitions-timing: 600ms;
     --trantisions-timing-function: cubic-bezier(0.25, 0.5, 0.75, 1);
@@ -16,17 +27,22 @@
     grid-gap: var(--cards-gap, 18px);
     padding: var(--body-padding, 12px);
 
+    .mya-cards__title {
+        color: #000 ;
+    }
+
     .mya-cards__card {
         --card-padding: 14px;
         --card-elements-gap: 10px;
         animation: fade-in var(--transitions-timing, 300ms) var(--trantisions-timing-function) backwards;
         animation-delay: calc(var(--formatted-card-index, 0) * 300ms);
-        background: rgba(255, 255, 255, 0.60);
+        background-color: rgba(255, 255, 255, 0.6);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
-        border: 1px solid var(--secondary-color);
-        box-shadow: 0 8px 32px color-mix(in srgb, var(--secondary-color) 15%, transparent);
+        border: 1px solid var(--primary-color);
+        box-shadow: 0 8px 32px color-mix(in srgb, var(--primary-color) 15%, transparent);
         border-radius: 8px;
+        color: #000;
 
         .mya-cards__card-wrapper {
             padding: var(--card-padding, 14px);
@@ -56,7 +72,6 @@
         & h2,
         & h3 {
             text-align: left;
-            font-family: "League Spartan", sans-serif !important;
         }
 
         & small {
@@ -77,6 +92,7 @@
             background-color: var(--secondary-color);
             border-radius: 4px;
             color: #000;
+            border: 1px solid currentColor;
             font-size: 12px;
             font-weight: 500;
             padding: 8px;

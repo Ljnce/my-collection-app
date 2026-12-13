@@ -1,18 +1,27 @@
 .mya-categories {
-  --element-gap: 24px;
   height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--element-gap, 24px);
 
-  & h1 {
-    text-align: center;
+  .mya-categories__title {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    & h1 {
+      text-align: center;
+      
+      & span {
+        color: var(--primary-color);
+      }
+    }
   }
   
   .mya-categories__list {
     width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     display: flex;
     flex-direction: column;
     align-items: center;

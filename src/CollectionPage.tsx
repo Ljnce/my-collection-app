@@ -97,10 +97,13 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
 
   return (
     <>
-      <button onClick={onBack}>← Back to categories</button>
+      <div className="mya-sticky-button">
+        <button onClick={onBack}>← Back to categories</button>
+      </div>
       <div className="mya-cards"
        style={{"--paragraphs-length": 6} as React.CSSProperties}
       >
+        <h1 className='mya-cards__title'>{category}</h1>
         {dati.map((item, index) => (
           <div key={index}
             onClick={showDescription}

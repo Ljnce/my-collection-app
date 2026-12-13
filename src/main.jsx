@@ -1,6 +1,5 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import './assets/fonts/fonts.css'
 import App from './App.tsx'
 import './index.css'
 

@@ -1,13 +1,15 @@
+@import './fonts.css';
+
 :root {
-  --light-mode: #f9fafe;
-  --dark-mode: #e7eaf3;
+  --light-mode: linear-gradient(var(--secondary-color), rgba(255, 255, 255, 1));
+  --light-mode-color: #000;
+  --dark-mode:  linear-gradient(var(--primary-color), rgba(1, 1, 1, 1));
+  --dark-mode-color: #fff;
   --primary-color: #f28400;
   --secondary-color: #ffb84d;
   --body-padding: 16px;
-  font-family: "League Spartan", sans-serif !important;
 
   color-scheme: light dark;
-  color: rgba(0, 0, 0, 1);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -18,19 +20,33 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    background-color: var(--dark-mode);
+    background: var(--dark-mode);
+    color: var(--dark-mode-color);
   }
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    background-color: var(--light-mode);
+    background: var(--light-mode);
+    color: var(--light-mode-color);
   }
 }
 
 body {
   margin: 0;
   min-height: 100svh;
+  font-family: "League Spartan", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+button {
+  color: currentColor;
 }
 
 h1,
@@ -46,11 +62,9 @@ p {
 button {
   background-color: transparent;
   border: none;
-  color: #000;
   font-size: 16px;
   font-weight: 400;
   font-family: inherit;
-  padding: var(--body-padding, 16px);
 }
 
 button:focus,
