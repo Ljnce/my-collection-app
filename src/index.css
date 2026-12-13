@@ -1,5 +1,5 @@
 :root {
-  --light-mode: linear-gradient(var(--secondary-color), rgba(255, 255, 255, 1));
+  --light-mode: linear-gradient(var(--primary-color), #EFEFEF);
   --light-mode-color: #000;
   --dark-mode:  linear-gradient(var(--primary-color), rgba(1, 1, 1, 1));
   --dark-mode-color: #fff;
