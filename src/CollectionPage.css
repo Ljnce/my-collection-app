@@ -171,9 +171,9 @@
         animation: pulse-animation 2s infinite;
 
         & span {
-            filter: invert(1);
-            font-size: 25px;
-            transition: transform var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear);
+            display: block;
+            height: 100%;
+            background-image: url('./assets/mnc-logo-white.png');
         }
     }
 

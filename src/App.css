@@ -1,18 +1,15 @@
 .mya-categories {
   height: 100svh;
 
-  .mya-categories__title {
+  .mya-categories__logo {
     position: absolute;
-    bottom: 20px;
+    width: 150px;
+    bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
 
-    & h1 {
-      text-align: center;
-      
-      & span {
-        color: var(--primary-color);
-      }
+    & img {
+      width: 100%;
     }
   }
   
