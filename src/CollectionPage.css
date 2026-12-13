@@ -18,15 +18,18 @@
     justify-content: space-between;
     background: rgba(0, 0, 0, 0.7);
     border-bottom: var(--border-width, 2px) solid var(--secondary-color);
+    color: rgba(255, 255, 255, 1);
     padding: var(--body-padding, 12px);
 
     .mya-menu__title {
         font-size: 24px;
+        color: currentColor;
     }
 
     .mya-button {
         background-color: rgba(0, 0, 0, 0.4);
         backdrop-filter: blur(4px);
+        color: currentColor;
     }
 }
 

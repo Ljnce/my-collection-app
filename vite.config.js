@@ -12,7 +12,7 @@ export default defineConfig({
       manifest: {
         name: 'my-collection-app',
         short_name: 'MNC',
-        theme_color: '#ffb84d',
+        theme_color: '#ffffff',
         background_color: '#ffb84d',
         display: 'standalone',
         scope: '/my-collection-app/',
