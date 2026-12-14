@@ -1,19 +1,20 @@
-.mya-categories {
+.mnc-categories {
   height: 100svh;
 
-  .mya-categories__logo {
+  .mnc-categories__logo {
     position: absolute;
     width: 150px;
     bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
+    animation: fade-in var(--transitions-timing, 300ms) var(--trantisions-timing-function) backwards;
 
     & img {
       width: 100%;
     }
   }
   
-  .mya-categories__list {
+  .mnc-categories__list {
     width: 100%;
     position: absolute;
     top: 50%;
@@ -26,10 +27,11 @@
     gap: var(--element-gap, 24px);
   
     & button {
-      background-color: initial;
+      background-color: rgba(255, 255, 255, 1);
       border: initial;
+      color: #000;
       font-size: 30px;
-      font-weight: 700;
+      font-weight: 600;
     }
   }
 }

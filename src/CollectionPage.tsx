@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import './CollectionPage.css'
+import './CollectionPage.css';
+import Loader from './Loader';
 
 type MyCollectionData = {
   category: string;
@@ -46,7 +47,7 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
   
   const open = (e) => {
     const target = e.currentTarget;
-    const parent = target.closest('.mya-total-prices');
+    const parent = target.closest('.mnc-total-prices');
     parent.classList.toggle('open')
   }
 
@@ -92,31 +93,36 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
 
   }, [category]); // Si riattiva in automatico se cambia la categoria
 
-  if (loading) return <p>Caricamento in corso...</p>;
+  if (loading) {
+    return (
+      <Loader/> 
+    )
+  }
+
   if (errore) return <p>{errore}</p>;
 
   return (
     <>
-      <div className="mya-menu">
-        <h1 className='mya-menu__title'>{category}</h1>
-        <button className='mya-button' onClick={onBack}>Back to categories</button>
+      <div className="mnc-menu">
+        <h1 className='mnc-menu__title'>{category}</h1>
+        <button className='mnc-button' onClick={onBack}>Back to categories</button>
       </div>
-      <div className="mya-cards"
+      <div className="mnc-cards"
        style={{"--paragraphs-length": 6} as React.CSSProperties}
       >
         {dati.map((item, index) => (
           <div key={index}
             onClick={showDescription}
-            className="mya-cards__card"
+            className="mnc-cards__card"
             style={{"--card-index": index} as React.CSSProperties}
           >
-            <div className="mya-cards__card-wrapper">
-              <div className="mya-cards__card-inner">
-                <div className="mya-cards__card-top">
+            <div className="mnc-cards__card-wrapper">
+              <div className="mnc-cards__card-inner">
+                <div className="mnc-cards__card-top">
                   <h2>{item.title} <span>({item.lang})</span></h2>
                 </div>
-                <div className="mya-cards__card-center">
-                  <div className="mya-cards__card-center-inner">
+                <div className="mnc-cards__card-center">
+                  <div className="mnc-cards__card-center-inner">
                     {item.photo && <img src={item.photo} alt={item.title} />}
                     <p style={{"--paragraph-index": '0'} as React.CSSProperties}>{item.description}</p>
                     <p style={{"--paragraph-index": '1'} as React.CSSProperties}><span>Paid:</span> {item.paid}€</p>
@@ -126,8 +132,8 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
                     {item.grade && <p style={{"--paragraph-index": '5'} as React.CSSProperties}><span>Grade:</span> {item.grade}</p>}
                   </div>
                 </div>
-                <div className="mya-cards__card-bottom">
-                  <span className='mya-button'>{item.serie} <span>{item.tag}</span></span>
+                <div className="mnc-cards__card-bottom">
+                  <span className='mnc-button'>{item.serie} <span>{item.tag}</span></span>
                   <small>Release date: {cleanDate(item.release)}</small>
                 </div>
               </div>
@@ -135,15 +141,15 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
           </div>
         ))}
       </div>
-      <div className="mya-total-prices">
-        <div className="mya-total-prices__icon" 
+      <div className="mnc-total-prices">
+        <div className="mnc-total-prices__icon" 
           onClick={open}
         >
           <span></span>
         </div>
-        <div className="mya-total-prices__inner">
-          <p><span className="mya-total-prices__paid">Total paid: {totalPrices.paid} €</span></p>
-          <p><span className="mya-total-prices__value">Total amount: {totalPrices.value} €</span></p>
+        <div className="mnc-total-prices__inner">
+          <p><span className="mnc-total-prices__paid">Total paid: {totalPrices.paid} €</span></p>
+          <p><span className="mnc-total-prices__value">Total amount: {totalPrices.value} €</span></p>
         </div>
       </div>
     </>

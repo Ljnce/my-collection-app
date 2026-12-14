@@ -13,7 +13,7 @@ export default defineConfig({
         name: 'my-collection-app',
         short_name: 'MNC',
         theme_color: '#ffffff',
-        background_color: '#ffb84d',
+        background_color: 'rgba(255, 255, 255, 0.5)',
         display: 'standalone',
         scope: '/my-collection-app/',
         start_url: '/my-collection-app/',
