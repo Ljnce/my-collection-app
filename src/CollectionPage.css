@@ -30,10 +30,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(0, 0, 0, 0.7);
     border-bottom: var(--border-width, 2px) solid var(--secondary-color);
-    backdrop-filter: blur(var(--backdrop-filter-value, 4px));
-    -webkit-backdrop-filter: blur(var(--backdrop-filter-value, 4px));
+    background-color: rgba(18, 18, 18, 0.95);
     color: rgba(255, 255, 255, 1);
     padding: var(--body-padding, 16px);
 
@@ -43,8 +41,7 @@
     }
 
     .mnc-button {
-        background-color: rgba(0, 0, 0, 0.4);
-        backdrop-filter: blur(4px);
+        background-color: rgba(18, 18, 18, 0.95);
         color: currentColor;
     }
 }
@@ -65,8 +62,6 @@
         animation: fade-in var(--transitions-timing, 300ms) var(--trantisions-timing-function) backwards;
         animation-delay: calc(var(--formatted-card-index, 0) * 300ms);
         background-color: var(--card-background-color, rgba(255, 255, 255, 0.6));
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
         border: 1px solid var(--secondary-color);
         box-shadow: 0 8px 32px color-mix(in srgb, var(--secondary-color) 15%, transparent);
         border-radius: var(--border-radius, 8px);
@@ -165,9 +160,7 @@
     bottom: var(--body-padding, 12px);
     left: 50%;
     right: 0;
-    background-color: var(--total-prices-bk-color, rgba(0, 0, 0, 1));
-    backdrop-filter: blur(var(--backdrop-filter-value, 4px));
-    -webkit-backdrop-filter: blur(var(--backdrop-filter-value, 4px));
+    background-color: rgba(18, 18, 18, 0.95);
     border-radius: var(--border-radius, 8px);
     border-style: solid hidden hidden hidden;
     border-width: var(--border-width, 2px);
@@ -186,9 +179,7 @@
         left: 50%;
         top: 0;
         transform: translate(-50%, -100%);
-        background-color: var(--total-prices-bk-color, rgba(0, 0, 0, 1));
-        backdrop-filter: blur(var(--backdrop-filter-value, 4px));
-        -webkit-backdrop-filter: blur(var(--backdrop-filter-value, 4px));
+        background-color: rgba(18, 18, 18, 0.95);
         border-style: solid solid hidden solid;
         border-width: var(--border-width, 2px);
         border-color: var(--secondary-color);
