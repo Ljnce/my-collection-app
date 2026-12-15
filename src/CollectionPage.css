@@ -1,8 +1,8 @@
-@supports (interpolate-size: allow-keywords) {
+/* @supports (interpolate-size: allow-keywords) {
     :root {
         interpolate-size: allow-keywords;
     }
-}
+} */
 
 @media (prefers-color-scheme: dark) {
     :root {
@@ -224,7 +224,7 @@
     100% { box-shadow: 0 0 0 10px rgba(0, 0, 0, 0); }
 }
 
-@supports (interpolate-size: allow-keywords) {
+/* @supports (interpolate-size: allow-keywords) {
     .mnc-cards__card-center {
         height: 0;
         transition: height var(--transitions-timing, 300ms) var(--trantisions-timing-function, cubic-bezier(0.22, 1, 0.36, 1));
@@ -235,9 +235,9 @@
             height: auto;
         }
     }
-}
+} */
 
-@supports not (interpolate-size: allow-keywords) {
+/* @supports not (interpolate-size: allow-keywords) { */
     .mnc-cards__card-center {
         display: grid;
         grid-template-rows: 0fr;
@@ -254,7 +254,7 @@
             grid-template-rows: 1fr;
         }
     }
-}
+/* } */
 
 /* 
     Cards animation with new sibiling index
