@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import './CollectionPage.css';
 import Loader from './Loader';
+import Modal from './Modal';
 
 type MyCollectionData = {
   category: string;
   condition: string;
   description: string;
+  imageId?: string;
   lang: string;
   grade?: string;
   paid: string;
@@ -31,7 +33,9 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
   const [dati, setDati] = useState<MyCollectionData[]>([]);
   const [totalPrices, setTotalPrices] =  useState<object>({});
   const [loading, setLoading] = useState<boolean>(true);
+  const [modalImage, setModalImage] = useState<string | null>(null);
   const [errore, setErrore] = useState<string | null>(null);
+  const isTransitionInProgress = useRef(false); // use .current for the ref; ref help to maintain the same result on re-render
 
   const formatted = new Intl.DateTimeFormat("it-IT", {
     day: "2-digit",
@@ -45,15 +49,27 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
     return formatted.format(date);
   }
   
-  const open = (e) => {
+  const openTotalPrice = (e) => {
     const target = e.currentTarget;
     const parent = target.closest('.mnc-total-prices');
     parent.classList.toggle('open')
   }
 
+  const ontransitionend = (e) => {
+    if (e.propertyName !== 'grid-template-rows') return;
+    const target = e.target;
+    console.log(target);
+    target.removeEventListener('transitionend', ontransitionend);
+    target.classList.toggle('show');
+    isTransitionInProgress.current = false;
+  }
+
   const showDescription = (e) => {
+    if (isTransitionInProgress.current) return;
+    isTransitionInProgress.current = true;    
     const target = e.currentTarget;
-    target.classList.toggle('open')
+    target.addEventListener('transitionend', ontransitionend);
+    target.classList.toggle('open');    
   }
 
   useEffect(() => {
@@ -76,7 +92,7 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
         if (!response.ok) throw new Error("Errore nel recupero dei dati dal foglio");
     
         const data: MyCollectionData[] = await response.json();
-        setDati(data);
+        setDati(data);        
         setTotalPrices(getTotalPrices(data));
 
         setLoading(false);
@@ -123,13 +139,21 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
                 </div>
                 <div className="mnc-cards__card-center">
                   <div className="mnc-cards__card-center-inner">
-                    {item.photo && <img src={item.photo} alt={item.title} />}
                     <p style={{"--paragraph-index": '0'} as React.CSSProperties}>{item.description}</p>
                     <p style={{"--paragraph-index": '1'} as React.CSSProperties}><span>Paid:</span> {item.paid}€</p>
                     <p style={{"--paragraph-index": '2'} as React.CSSProperties}><span>Value:</span> {item.value}€</p>
                     <p style={{"--paragraph-index": '3'} as React.CSSProperties}><span>Condition:</span> {item.condition}</p>
                     <p style={{"--paragraph-index": '4'} as React.CSSProperties}><span>Quantity:</span> {item.quantity}</p>
                     {item.grade && <p style={{"--paragraph-index": '5'} as React.CSSProperties}><span>Grade:</span> {item.grade}</p>}
+                    {item.imageId && <div className='mnc-cards__card-center-image'
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setModalImage(item.imageId);
+                        }}
+                      >
+                        <img src={item.imageId} alt={item.title} />
+                      </div>
+                    }
                   </div>
                 </div>
                 <div className="mnc-cards__card-bottom">
@@ -143,7 +167,7 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
       </div>
       <div className="mnc-total-prices">
         <div className="mnc-total-prices__icon" 
-          onClick={open}
+          onClick={openTotalPrice}
         >
           <span></span>
         </div>
@@ -152,6 +176,10 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
           <p><span className="mnc-total-prices__value">Total amount: {totalPrices.value} €</span></p>
         </div>
       </div>
+
+      <Modal src={modalImage} 
+        onClose={() => setModalImage(null)}
+      />
     </>
   );
 }

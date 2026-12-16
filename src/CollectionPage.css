@@ -47,7 +47,7 @@
 }
 
 .mnc-cards {
-    --transitions-timing: 400ms;
+    --transitions-timing: 600ms;
     --trantisions-timing-function: cubic-bezier(0.25, 0.5, 0.75, 1);
     display: grid;
     grid-template-columns: repeat(1, 1fr);
@@ -80,6 +80,9 @@
 
         .mnc-cards__card-center {
             .mnc-cards__card-center-inner {
+                container-type: inline-size;
+                container-name: center;
+                position: relative;
                 display: flex;
                 flex-direction: column;
                 gap: var(--card-elements-gap, 10px);
@@ -123,7 +126,7 @@
         }
 
         & p {
-            --paragraph-transition-duration: 400ms;
+            --paragraph-transition-duration: 600ms;
             --paragraph-transtdelay-delay--in: calc((var(--transitions-timing, 300ms) - var(--paragraph-transition-duration, 300ms)));
             --paragraph-transtdelay-delay--out: calc(var(--paragraphs-length, 1) - 1 - var(--paragraph-index, 0));
             font-size: 16px;
@@ -136,13 +139,36 @@
             background-color: rgba(255, 255, 255, 1);
             font-weight: 600;
         }
+
+        .mnc-cards__card-center-image {
+            width: 10cqh;
+            height: auto;
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            opacity: 0;
+            transition: opacity 300ms linear;
+
+            & img {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .mnc-cards__card-center {
+            &.show {
+                .mnc-cards__card-center-image {
+                    opacity: 1;
+                }
+            }
+        }
     }
 
     .mnc-cards__card.open {
         .mnc-cards__card-center {
             & p {
                 opacity: 1;
-                transition: opacity var( --paragraph-transition-duration, 150ms) linear calc(var(--paragraph-index, 0) * (var(--paragraph-transtdelay-delay--in) / max(1, var(--paragraphs-length, 1) - 1)));         
+                transition: opacity var(--paragraph-transition-duration, 150ms) linear calc(var(--paragraph-index, 0) * (var(--paragraph-transtdelay-delay--in) / max(1, var(--paragraphs-length, 1) - 1)));         
             }
         }
     }
@@ -152,7 +178,7 @@
     --total-prices-bk-color: rgba(0, 0, 0, 0.7);
     --total-prices-gap: 8px;
     --total-prices-height: 80px;
-    --total-price-transition-duration: 400ms;
+    --total-price-transition-duration: 600ms;
     --total-price-transition-timing-function: linear;
     width: calc(100% - (var(--body-padding, 12px) * 2));
     height: var(--total-prices-height, 60px);
@@ -241,7 +267,7 @@
     .mnc-cards__card-center {
         display: grid;
         grid-template-rows: 0fr;
-        transition: grid-template-rows var(--transitions-timing, 300ms) var(--trantisions-timing-function, cubic-bezier(0.22, 1, 0.36, 1));
+        transition: grid-template-rows 300ms var(--trantisions-timing-function, cubic-bezier(0.22, 1, 0.36, 1));
 
         .mnc-cards__card-center-inner {
             min-height: 0; /* Fondamentale per far chiudere il box a 0px */
