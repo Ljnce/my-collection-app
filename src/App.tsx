@@ -26,7 +26,8 @@ export default function App() {
         if (!response.ok) throw new Error("Errore di rete");
 
         const categories = (await response.json()) as Categories[];
-        setCategories(categories)
+        setCategories(categories);
+        
       } catch (err) {
         setErrore("Impossibile caricare i dati.");
         console.error(err);
@@ -49,9 +50,11 @@ export default function App() {
 
   if (selectedCategory) {
     return (
-      <CollectionPage 
-        category={selectedCategory} 
-        onBack={() => setSelectedCategory(null)} 
+      <CollectionPage
+        categories={categories}
+        currentCategory={selectedCategory} 
+        onBack={() => setSelectedCategory(null)}
+        onSetCategory={(category) => setSelectedCategory(category)}
       />
     );
   }

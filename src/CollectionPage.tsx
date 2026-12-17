@@ -22,20 +22,27 @@ type MyCollectionData = {
 
 // 1. Definisci i parametri (props) che il componente riceve
 type CollezionePageProps = {
-  category: string;
+  categories: any[];
+  currentCategory: string;
   onBack: () => void;
+  onSetCategory: (category: string) => void; 
 };
 
 const API_TOKEN = import.meta.env.VITE_API_TOKEN;
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_SCRIPT_URL;
 
-export default function CollectionPage({ category, onBack }: CollezionePageProps) {
+export default function CollectionPage({ 
+    categories, 
+    currentCategory, 
+    onBack, 
+    onSetCategory 
+  }: CollezionePageProps) {
   const [dati, setDati] = useState<MyCollectionData[]>([]);
   const [totalPrices, setTotalPrices] =  useState<object>({});
   const [loading, setLoading] = useState<boolean>(true);
   const [modalImage, setModalImage] = useState<string | null>(null);
   const [errore, setErrore] = useState<string | null>(null);
-  const isTransitionInProgress = useRef(false); // use .current for the ref; ref help to maintain the same result on re-render
+  const isTransitionInProgress = useRef(false); // use .current for the ref; ref help to maintain the same result on re-render  
 
   const formatted = new Intl.DateTimeFormat("it-IT", {
     day: "2-digit",
@@ -84,8 +91,8 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
 
     async function getCollectionByCategory() {
       try {
-        const url = category 
-          ? `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&category=${encodeURIComponent(category)}` 
+        const url = currentCategory 
+          ? `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&category=${encodeURIComponent(currentCategory)}` 
           : `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}`;    
     
         const response = await fetch(url);
@@ -107,7 +114,7 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
     
     getCollectionByCategory();
 
-  }, [category]); // Si riattiva in automatico se cambia la categoria
+  }, [currentCategory]); // Si riattiva in automatico se cambia la categoria
 
   if (loading) {
     return (
@@ -120,7 +127,7 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
   return (
     <>
       <div className="mnc-menu">
-        <h1 className='mnc-menu__title'>{category}</h1>
+        <h1 className='mnc-menu__title'>{currentCategory}</h1>
         <button className='mnc-button' onClick={onBack}>Back to categories</button>
       </div>
       <div className="mnc-cards"
@@ -165,6 +172,17 @@ export default function CollectionPage({ category, onBack }: CollezionePageProps
           </div>
         ))}
       </div>
+
+      <div className="mnc-categories-menu">
+        {categories.map((category, index) => (
+          <div key={index}>
+            <button onClick={() => onSetCategory(category)}
+              className={currentCategory == category ? 'active-category' : ''}
+              >{category}</button>
+          </div>
+        ))}
+      </div>
+
       <div className="mnc-total-prices">
         <div className="mnc-total-prices__icon" 
           onClick={openTotalPrice}

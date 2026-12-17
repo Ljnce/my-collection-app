@@ -174,6 +174,29 @@
     }
 }
 
+.mnc-categories-menu {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: calc(100% - (var(--body-padding, 12px) * 2));
+    height: var(--total-prices-height, 50px);
+    position: fixed;
+    bottom: var(--body-padding, 12px);
+    left: var(--body-padding, 12px);
+    background-color: rgba(18, 18, 18, 0.95);
+    border-radius: var(--border-radius, 8px);
+    border-style: solid;
+    border-width: var(--border-width, 2px);
+    border-color: var(--secondary-color);
+
+    button {
+        &.active-category {
+            background-color: white;
+            color: #000;
+        }
+    }
+}
+
 .mnc-total-prices {
     --total-prices-bk-color: rgba(0, 0, 0, 0.7);
     --total-prices-gap: 8px;
@@ -183,15 +206,16 @@
     width: calc(100% - (var(--body-padding, 12px) * 2));
     height: var(--total-prices-height, 60px);
     position: fixed;
-    bottom: var(--body-padding, 12px);
+    /* Header menu height */
+    top: 65.5px; 
     left: 50%;
-    right: 0;
     background-color: rgba(18, 18, 18, 0.95);
     border-radius: var(--border-radius, 8px);
     border-style: solid hidden hidden hidden;
     border-width: var(--border-width, 2px);
     border-color: var(--secondary-color);
-    transform: translate(-50%, calc(var(--total-prices-height, 60px) + var(--body-padding, 12px) + var(--border-width, 2px)));
+    /* transform: translate(-50%, calc(var(--total-prices-height, 60px) + var(--body-padding, 12px) + var(--border-width, 2px))); */
+    transform: translate(-50%, -100%);
     transition: transform var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear);
 
     .mnc-total-prices__icon {
@@ -202,14 +226,14 @@
         height: auto;
         aspect-ratio: 1/1;
         position: absolute;
+        bottom: 0;
         left: 50%;
-        top: 0;
-        transform: translate(-50%, -100%);
+        transform: translate(-50%, 100%);
         background-color: rgba(18, 18, 18, 0.95);
-        border-style: solid solid hidden solid;
+        border-style: solid hidden solid solid;
         border-width: var(--border-width, 2px);
         border-color: var(--secondary-color);
-        border-radius: 10px 10px 0 0;
+        border-radius: 0 0 10px 10px;
         box-shadow: 0px 0px 1px 1px var(--secondary-color);
         animation: pulse-animation 2s infinite;
 
@@ -236,6 +260,7 @@
 }
 
 .mnc-total-prices.open {
+    opacity: 1;
     transform: translate(-50%, 0);
 
     .mnc-total-prices__icon {
