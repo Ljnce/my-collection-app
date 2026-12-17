@@ -189,7 +189,7 @@
     border-width: var(--border-width, 2px);
     border-color: var(--secondary-color);
 
-    button {
+    & button {
         &.active-category {
             background-color: white;
             color: #000;
