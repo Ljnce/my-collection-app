@@ -77,7 +77,8 @@ export default function CollectionPage({
     if (isTransitionInProgress.current) return;
     isTransitionInProgress.current = true;    
     const target = e.currentTarget;
-    target.addEventListener('transitionend', ontransitionend);
+    const center = target.querySelector('.mnc-cards__card-center') as HTMLElement | null;
+    center?.addEventListener('transitionend', ontransitionend);
     target.classList.toggle('open');    
   }
 
