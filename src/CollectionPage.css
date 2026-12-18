@@ -21,6 +21,7 @@
     --border-width: 2px;
     --border-radius: 8px;
     --cards-gap: 16px;
+    --category-menu-height: 50px;
 }
 
 .mnc-menu {
@@ -35,14 +36,21 @@
     color: rgba(255, 255, 255, 1);
     padding: var(--body-padding, 16px);
 
-    .mnc-menu__title {
-        font-size: 24px;
-        color: currentColor;
+    .mnc-menu__left {
+        .mnc-menu__left-title {
+            font-size: 24px;
+            color: currentColor;
+        }
     }
 
-    .mnc-button {
-        background-color: rgba(18, 18, 18, 0.95);
-        color: currentColor;
+    .mnc-menu__right {
+        display: flex;
+        gap: 8px;
+
+        .mnc-button {
+            background-color: rgba(18, 18, 18, 0.95);
+            color: currentColor;
+        }
     }
 }
 
@@ -172,6 +180,12 @@
             }
         }
     }
+
+    &.mnc-cards--from-cache {
+        .mnc-cards__card {
+            animation: none;
+        }
+    }
 }
 
 .mnc-categories-menu {
@@ -179,7 +193,7 @@
     justify-content: space-around;
     align-items: center;
     width: calc(100% - (var(--body-padding, 12px) * 2));
-    height: var(--total-prices-height, 50px);
+    height: var(--category-menu-height, 50px);
     position: fixed;
     bottom: var(--body-padding, 12px);
     left: var(--body-padding, 12px);
@@ -188,8 +202,11 @@
     border-style: solid;
     border-width: var(--border-width, 2px);
     border-color: var(--secondary-color);
+    z-index: 10;
 
     & button {
+        color: #fff;
+
         &.active-category {
             background-color: white;
             color: #000;
@@ -200,49 +217,25 @@
 .mnc-total-prices {
     --total-prices-bk-color: rgba(0, 0, 0, 0.7);
     --total-prices-gap: 8px;
-    --total-prices-height: 80px;
+    --totla-prices-height: 60px;
     --total-price-transition-duration: 600ms;
     --total-price-transition-timing-function: linear;
     width: calc(100% - (var(--body-padding, 12px) * 2));
     height: var(--total-prices-height, 60px);
     position: fixed;
-    /* Header menu height */
-    top: 65.5px; 
+    bottom: 0; 
     left: 50%;
     background-color: rgba(18, 18, 18, 0.95);
     border-radius: var(--border-radius, 8px);
     border-style: solid hidden hidden hidden;
     border-width: var(--border-width, 2px);
     border-color: var(--secondary-color);
+    opacity: 0;
     /* transform: translate(-50%, calc(var(--total-prices-height, 60px) + var(--body-padding, 12px) + var(--border-width, 2px))); */
-    transform: translate(-50%, -100%);
-    transition: transform var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear);
-
-    .mnc-total-prices__icon {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 35px;
-        height: auto;
-        aspect-ratio: 1/1;
-        position: absolute;
-        bottom: 0;
-        left: 50%;
-        transform: translate(-50%, 100%);
-        background-color: rgba(18, 18, 18, 0.95);
-        border-style: solid hidden solid solid;
-        border-width: var(--border-width, 2px);
-        border-color: var(--secondary-color);
-        border-radius: 0 0 10px 10px;
-        box-shadow: 0px 0px 1px 1px var(--secondary-color);
-        animation: pulse-animation 2s infinite;
-
-        & span {
-            display: block;
-            height: 100%;
-            background-image: url('./assets/mnc-logo-white.png');
-        }
-    }
+    transform: translate(-50%, 100%);
+    transition: opacity var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear),
+        transform var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear);
+    z-index: 9;
 
     .mnc-total-prices__inner {
         height: 100%;
@@ -261,13 +254,8 @@
 
 .mnc-total-prices.open {
     opacity: 1;
-    transform: translate(-50%, 0);
-
-    .mnc-total-prices__icon {
-        & span {
-            transform: rotate(180deg);
-        }
-    }
+    transform: translate(-50%, calc((var(--category-menu-height, 50px) + (var(--body-padding, 12px) * 2) ) * -1));
+    /* the x2 is considering space between menu and total price */
 }
 
 @keyframes pulse-animation {

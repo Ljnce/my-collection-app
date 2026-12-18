@@ -31,6 +31,8 @@ type CollezionePageProps = {
 const API_TOKEN = import.meta.env.VITE_API_TOKEN;
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_SCRIPT_URL;
 
+const categoryCache = new Map<string, any[]>(); //cache data for bettere performance
+
 export default function CollectionPage({ 
     categories, 
     currentCategory, 
@@ -57,9 +59,9 @@ export default function CollectionPage({
   }
   
   const openTotalPrice = (e) => {
-    const target = e.currentTarget;
-    const parent = target.closest('.mnc-total-prices');
-    parent.classList.toggle('open')
+    const totalPricesContainer = document.querySelector('.mnc-total-prices') as HTMLElement | null;
+    // const totalPricesContainer = document.querySelector<HTMLElement>('.mnc-total-prices'); alternativa
+    totalPricesContainer?.classList.toggle('open')
   }
 
   const ontransitionend = (e) => {
@@ -80,7 +82,7 @@ export default function CollectionPage({
   }
 
   useEffect(() => {
-    setLoading(true);
+    if (!categoryCache[currentCategory]) {setLoading(true)};
 
     const getTotalPrices = (data) => {                        
       return {
@@ -91,6 +93,16 @@ export default function CollectionPage({
 
     async function getCollectionByCategory() {
       try {
+        const cachedData = categoryCache.get(currentCategory);
+
+        if (cachedData) {
+          setDati(cachedData);
+          setTotalPrices(getTotalPrices(cachedData));
+          const cardsContainer = document.querySelector<HTMLElement>('.mnc-cards');
+          cardsContainer?.classList.add('mnc-cards--from-cache');
+          return;
+        }
+  
         const url = currentCategory 
           ? `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&category=${encodeURIComponent(currentCategory)}` 
           : `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}`;    
@@ -99,8 +111,9 @@ export default function CollectionPage({
         if (!response.ok) throw new Error("Errore nel recupero dei dati dal foglio");
     
         const data: MyCollectionData[] = await response.json();
-        setDati(data);        
+        setDati(data);
         setTotalPrices(getTotalPrices(data));
+        if (!categoryCache[currentCategory]) categoryCache.set(currentCategory, data);
 
         setLoading(false);
         return data;
@@ -127,8 +140,15 @@ export default function CollectionPage({
   return (
     <>
       <div className="mnc-menu">
-        <h1 className='mnc-menu__title'>{currentCategory}</h1>
-        <button className='mnc-button' onClick={onBack}>Back to categories</button>
+        <div className='mnc-menu__left'>
+          <h1 className='mnc-menu__left-title'>{currentCategory}</h1>
+        </div>
+        <div className='mnc-menu__right'>
+          <div className="mnc-menu__right-total-price mnc-button" 
+            onClick={openTotalPrice}
+          > <span> $ </span> </div>
+          <button className='mnc-button' onClick={onBack}>Home</button>
+        </div>
       </div>
       <div className="mnc-cards"
        style={{"--paragraphs-length": 6} as React.CSSProperties}
@@ -184,11 +204,6 @@ export default function CollectionPage({
       </div>
 
       <div className="mnc-total-prices">
-        <div className="mnc-total-prices__icon" 
-          onClick={openTotalPrice}
-        >
-          <span></span>
-        </div>
         <div className="mnc-total-prices__inner">
           <p><span className="mnc-total-prices__paid">Total paid: {totalPrices.paid} €</span></p>
           <p><span className="mnc-total-prices__value">Total amount: {totalPrices.value} €</span></p>
