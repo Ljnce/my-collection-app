@@ -11,18 +11,9 @@ export default function Modal({src, onClose}: ModalProps) {
   useEffect(() => {
     if (src) {
       // L'azione parte automaticamente ogni volta che src cambia
-      console.log('Azione eseguita per:', src);
+      console.log('Open img');
     }
   }, [src]);
-
-  // const onClose = (e) => {
-  //   const target = e.currentTarget;
-  //   console.log(target.nextElementSibling.src);
-    
-  //   const image = target.nextElementSibling
-  //   image.src = ""
-  //   src = ""
-  // }
 
   return (
     <>

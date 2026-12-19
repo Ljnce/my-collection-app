@@ -1,4 +1,24 @@
-/* @supports (interpolate-size: allow-keywords) {
+@layer hiddenInfo, visibleInfo;
+
+@layer hiddenInfo {
+    .mnc-cards__card-center {
+      .mnc-cards__card-center-image {
+        opacity: 0;
+      }
+    }
+  }
+  
+  @layer visibleInfo {
+    .mnc-cards__card-center {
+      &.show {
+        .mnc-cards__card-center-image {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+/* @supports (interpolate-size: allow-keywords) { do not use this because on android is supported but not work properly
     :root {
         interpolate-size: allow-keywords;
     }
@@ -88,12 +108,40 @@
 
         .mnc-cards__card-center {
             .mnc-cards__card-center-inner {
-                container-type: inline-size;
-                container-name: center;
                 position: relative;
                 display: flex;
                 flex-direction: column;
                 gap: var(--card-elements-gap, 10px);
+
+                .mnc-cards__card-center-description {}
+
+                .mnc-cards__card-center-info {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+
+                    .mnc-cards__card-center-info--left {
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--card-elements-gap, 10px);
+                    }
+
+                    .mnc-cards__card-center-info--right {
+                        width: 50%;
+                        height: auto;
+
+                        .mnc-cards__card-center-image {
+                            width: 100%;
+                            height: 100%;
+                            transition: opacity 300ms linear;
+                
+                            & img {
+                                width: 100%;
+                                height: 100%;
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -147,29 +195,6 @@
             background-color: rgba(255, 255, 255, 1);
             font-weight: 600;
         }
-
-        .mnc-cards__card-center-image {
-            width: 10cqh;
-            height: auto;
-            position: absolute;
-            right: 0;
-            bottom: 0;
-            opacity: 0;
-            transition: opacity 300ms linear;
-
-            & img {
-                width: 100%;
-                height: 100%;
-            }
-        }
-
-        .mnc-cards__card-center {
-            &.show {
-                .mnc-cards__card-center-image {
-                    opacity: 1;
-                }
-            }
-        }
     }
 
     .mnc-cards__card.open {
@@ -185,6 +210,7 @@
         .mnc-cards__card {
             animation: none;
         }
+
     }
 }
 
@@ -256,11 +282,6 @@
     opacity: 1;
     transform: translate(-50%, calc((var(--category-menu-height, 50px) + (var(--body-padding, 12px) * 2) ) * -1));
     /* the x2 is considering space between menu and total price */
-}
-
-@keyframes pulse-animation {
-    0% { box-shadow: 0 0 0 0px var(--secondary-color); }
-    100% { box-shadow: 0 0 0 10px rgba(0, 0, 0, 0); }
 }
 
 /* @supports (interpolate-size: allow-keywords) {

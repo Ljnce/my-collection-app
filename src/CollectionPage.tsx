@@ -57,6 +57,13 @@ export default function CollectionPage({
     const date = new Date(data.replace(/\s*\(.*\)$/, ""));
     return formatted.format(date);
   }
+
+  const getTotalPrices = (data) => {                        
+    return {
+      paid: data.reduce((acc, dato) => acc + +dato.paid, 0),
+      value: data.reduce((acc, dato) => acc + +dato.value, 0),
+    }
+  }
   
   const openTotalPrice = (e) => {
     const totalPricesContainer = document.querySelector('.mnc-total-prices') as HTMLElement | null;
@@ -83,27 +90,13 @@ export default function CollectionPage({
   }
 
   useEffect(() => {
-    if (!categoryCache[currentCategory]) {setLoading(true)};
+    const cachedData = categoryCache.get(currentCategory);
+    if (cachedData) return;
 
-    const getTotalPrices = (data) => {                        
-      return {
-        paid: data.reduce((acc, dato) => acc + +dato.paid, 0),
-        value: data.reduce((acc, dato) => acc + +dato.value, 0),
-      }
-    }
+    setLoading(true)
 
     async function getCollectionByCategory() {
       try {
-        const cachedData = categoryCache.get(currentCategory);
-
-        if (cachedData) {
-          setDati(cachedData);
-          setTotalPrices(getTotalPrices(cachedData));
-          const cardsContainer = document.querySelector<HTMLElement>('.mnc-cards');
-          cardsContainer?.classList.add('mnc-cards--from-cache');
-          return;
-        }
-  
         const url = currentCategory 
           ? `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&category=${encodeURIComponent(currentCategory)}` 
           : `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}`;    
@@ -126,8 +119,28 @@ export default function CollectionPage({
       }
     }
     
-    getCollectionByCategory();
+    getCollectionByCategory() 
+    
+  }, [currentCategory]); // Si riattiva in automatico se cambia la categoria
 
+  useEffect(() => {
+    const cachedData = categoryCache.get(currentCategory);
+    if (cachedData) {
+      setDati(cachedData);
+      setTotalPrices(getTotalPrices(cachedData));
+      const cardsContainer = document.querySelector<HTMLElement>('.mnc-cards');
+      cardsContainer?.classList.add('mnc-cards--from-cache');
+      const handleChangeTabAnimation = cardsContainer?.animate(
+        [
+          { opacity: "0" }, 
+          { opacity: "1" }
+        ],
+        { duration: 800, fill: "forwards" },
+      );
+
+      return () => handleChangeTabAnimation?.cancel();
+    }
+    
   }, [currentCategory]); // Si riattiva in automatico se cambia la categoria
 
   if (loading) {
@@ -167,21 +180,29 @@ export default function CollectionPage({
                 </div>
                 <div className="mnc-cards__card-center">
                   <div className="mnc-cards__card-center-inner">
-                    <p style={{"--paragraph-index": '0'} as React.CSSProperties}>{item.description}</p>
-                    <p style={{"--paragraph-index": '1'} as React.CSSProperties}><span>Paid:</span> {item.paid}€</p>
-                    <p style={{"--paragraph-index": '2'} as React.CSSProperties}><span>Value:</span> {item.value}€</p>
-                    <p style={{"--paragraph-index": '3'} as React.CSSProperties}><span>Condition:</span> {item.condition}</p>
-                    <p style={{"--paragraph-index": '4'} as React.CSSProperties}><span>Quantity:</span> {item.quantity}</p>
-                    {item.grade && <p style={{"--paragraph-index": '5'} as React.CSSProperties}><span>Grade:</span> {item.grade}</p>}
-                    {item.imageId && <div className='mnc-cards__card-center-image'
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setModalImage(item.imageId);
-                        }}
-                      >
-                        <img src={item.imageId} alt={item.title} />
+                    <div className='mnc-cards__card-center-description'>
+                      <p style={{"--paragraph-index": '0'} as React.CSSProperties}>{item.description}</p>
+                    </div>
+                    <div className='mnc-cards__card-center-info'>
+                      <div className='mnc-cards__card-center-info--left'>
+                        <p style={{"--paragraph-index": '1'} as React.CSSProperties}><span>Paid:</span> {item.paid}€</p>
+                        <p style={{"--paragraph-index": '2'} as React.CSSProperties}><span>Value:</span> {item.value}€</p>
+                        <p style={{"--paragraph-index": '3'} as React.CSSProperties}><span>Condition:</span> {item.condition}</p>
+                        <p style={{"--paragraph-index": '4'} as React.CSSProperties}><span>Quantity:</span> {item.quantity}</p>
+                        {item.grade && <p style={{"--paragraph-index": '5'} as React.CSSProperties}><span>Grade:</span> {item.grade}</p>}
                       </div>
-                    }
+                      <div className='mnc-cards__card-center-info--right'>
+                        {item.imageId && <div className='mnc-cards__card-center-image'
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setModalImage(item.imageId);
+                            }}
+                          >
+                            <img src={item.imageId} alt={item.title} />
+                          </div>
+                        }
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div className="mnc-cards__card-bottom">

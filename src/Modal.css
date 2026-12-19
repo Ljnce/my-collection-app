@@ -9,9 +9,31 @@
   background-color: rgba(255, 255, 255, 0.8);
   display: none;
   z-index: 10;
+  transition: display 300ms allow-discrete 300ms,
+    opacity 300ms linear 300ms;
 
   &.is-visible {
     display: block;
+    opacity: 1;
+    transition: display 300ms allow-discrete,
+      opacity 300ms linear;
+
+    & img {
+      clip-path: inset(0 0% 0 0);
+      transition: clip-path 300ms linear;
+      transition-delay: 300ms;
+    }
+
+  }
+
+  @starting-style {
+    &.is-visible {
+      opacity: 0;
+
+      & img {
+        clip-path: inset(0 100% 0 0);
+      }
+    }
   }
 
   & span {
@@ -31,5 +53,8 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 300ms linear;
+    transition-delay: 0ms;
   }
 }
