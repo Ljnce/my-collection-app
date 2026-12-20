@@ -80,7 +80,7 @@
     display: grid;
     grid-template-columns: repeat(1, 1fr);
     grid-gap: var(--cards-gap, 16px);
-    padding: var(--body-padding, 12px);
+    padding: var(--body-padding, 12px) var(--body-padding, 12px) calc(var(--category-menu-height, 50px) + (var(--body-padding, 12px) * 2)) var(--body-padding, 12px);
 
     .mnc-cards__title {}
 
