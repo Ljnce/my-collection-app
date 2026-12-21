@@ -13,7 +13,7 @@ type ModalProps = {
 export default function Modal({src, onClose}: ModalProps) {
   const modalRef = useRef(null); // the current modal container
   const modalContainer = modalRef.current as HTMLElement | null;  
-  const image = modalContainer?.querySelector('img') as HTMLElement | null;
+  const image = modalContainer?.querySelector('.mnc-modal__image') as HTMLElement | null;
 
   /*
     Method that hide the modal image
@@ -77,10 +77,27 @@ export default function Modal({src, onClose}: ModalProps) {
         className={`mnc-modal ${src ? 'mnc-modal--open' : ''}`}
         ref={modalRef}
       >
-        <span onClick={handleClose}>&#215;</span>
-        <img src={src} 
-          alt="mnc-logo"
-        />
+        <span className="mnc-modal__close"
+          onClick={handleClose}
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" 
+            width="50" 
+            height="50" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            strokeWidth="2.5"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </span>
+
+        <div className="mnc-modal__image">
+          <img src={src} 
+            alt="mnc-logo"
+          />
+        </div>
       </div>
     </>
   );

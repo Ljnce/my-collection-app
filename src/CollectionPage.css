@@ -2,21 +2,21 @@
 
 @layer hiddenInfo {
     .mnc-cards__card-center {
-      .mnc-cards__card-center-image {
-        opacity: 0;
-      }
+        .mnc-cards__card-center-image {
+            opacity: 0;
+        }
     }
-  }
+}
   
   @layer visibleInfo {
     .mnc-cards__card-center {
       &.show {
-        .mnc-cards__card-center-image {
-          opacity: 1;
+            .mnc-cards__card-center-image {
+                opacity: 1;
+            }
         }
-      }
     }
-  }
+}
 
 /* @supports (interpolate-size: allow-keywords) { do not use this because on android is supported but not work properly
     :root {
@@ -41,6 +41,7 @@
     --border-width: 2px;
     --border-radius: 8px;
     --cards-gap: 16px;
+    --card-image-pulse-range: 10px;
     --category-menu-height: 50px;
 }
 
@@ -119,25 +120,39 @@
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
+                    gap: 10px;
+                    padding: 10px 0;
+
+                    .mnc-cards__card-center-info--left,
+                    .mnc-cards__card-center-info--right {
+                        flex: 1;
+                    }
 
                     .mnc-cards__card-center-info--left {
                         display: flex;
                         flex-direction: column;
                         gap: var(--card-elements-gap, 10px);
+                        margin-bottom: auto;
                     }
 
                     .mnc-cards__card-center-info--right {
-                        width: 50%;
-                        height: auto;
+                        height: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: end;
 
                         .mnc-cards__card-center-image {
-                            width: 100%;
+                            width: auto;
                             height: 100%;
                             transition: opacity 300ms linear;
+                            animation: pulse 2s linear infinite;
+                            margin: 0 10px;
                 
                             & img {
+                                display: block;
                                 width: 100%;
                                 height: 100%;
+                                object-fit: contain;
                             }
                         }
                     }
@@ -181,19 +196,21 @@
             }
         }
 
-        & p {
-            --paragraph-transition-duration: 600ms;
-            --paragraph-transtdelay-delay--in: calc((var(--transitions-timing, 300ms) - var(--paragraph-transition-duration, 300ms)));
-            --paragraph-transtdelay-delay--out: calc(var(--paragraphs-length, 1) - 1 - var(--paragraph-index, 0));
-            font-size: 16px;
-            line-height: 1.12;
-            opacity: 0;
-            transition: opacity var(--paragraph-transition-duration) linear calc(var(--paragraph-transtdelay-delay--out) * (var(--paragraph-transtdelay-delay--in) / max(1, var(--paragraphs-length, 1) - 1)));
-        }
-
-        & p span {
-            background-color: rgba(255, 255, 255, 1);
-            font-weight: 600;
+        .mnc-cards__card-center {
+            & p {
+                --paragraph-transition-duration: 600ms;
+                --paragraph-transtdelay-delay--in: calc((var(--transitions-timing, 300ms) - var(--paragraph-transition-duration, 300ms)));
+                --paragraph-transtdelay-delay--out: calc(var(--paragraphs-length, 1) - 1 - var(--paragraph-index, 0));
+                font-size: 16px;
+                line-height: 1.12;
+                opacity: 0;
+                transition: opacity var(--paragraph-transition-duration) linear calc(var(--paragraph-transtdelay-delay--out) * (var(--paragraph-transtdelay-delay--in) / max(1, var(--paragraphs-length, 1) - 1)));
+            }
+    
+            & p span {
+                background-color: rgba(255, 255, 255, 1);
+                font-weight: 600;
+            }
         }
     }
 
@@ -222,7 +239,8 @@
     height: var(--category-menu-height, 50px);
     position: fixed;
     bottom: var(--body-padding, 12px);
-    left: var(--body-padding, 12px);
+    left: 50%;
+    transform: translateX(-50%);
     background-color: rgba(18, 18, 18, 0.95);
     border-radius: var(--border-radius, 8px);
     border-style: solid;
@@ -253,7 +271,7 @@
     left: 50%;
     background-color: rgba(18, 18, 18, 0.95);
     border-radius: var(--border-radius, 8px);
-    border-style: solid hidden hidden hidden;
+    border-style: solid;
     border-width: var(--border-width, 2px);
     border-color: var(--secondary-color);
     opacity: 0;
@@ -356,5 +374,15 @@
         animation: none;
         opacity: 1;
         transform: none;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0px var(--secondary-color);
+    }
+    
+    100% {
+        box-shadow: 0 0 0 var(--card-image-pulse-range, 10px) rgba(0, 0, 0, 0);
     }
 }

@@ -74,7 +74,6 @@ export default function CollectionPage({
   const ontransitionend = (e) => {
     if (e.propertyName !== 'grid-template-rows') return;
     const target = e.target;
-    console.log(target);
     target.removeEventListener('transitionend', ontransitionend);
     target.classList.toggle('show');
     isTransitionInProgress.current = false;
@@ -175,21 +174,21 @@ export default function CollectionPage({
           >
             <div className="mnc-cards__card-wrapper">
               <div className="mnc-cards__card-inner">
-                <div className="mnc-cards__card-top">
+                <div className="mnc-cards__card-title">
                   <h2>{item.title} <span>({item.lang})</span></h2>
+                </div>
+                <div className='"mnc-cards__card-description'>
+                  <p>{item.description}</p>
                 </div>
                 <div className="mnc-cards__card-center">
                   <div className="mnc-cards__card-center-inner">
-                    <div className='mnc-cards__card-center-description'>
-                      <p style={{"--paragraph-index": '0'} as React.CSSProperties}>{item.description}</p>
-                    </div>
                     <div className='mnc-cards__card-center-info'>
                       <div className='mnc-cards__card-center-info--left'>
-                        <p style={{"--paragraph-index": '1'} as React.CSSProperties}><span>Paid:</span> {item.paid}€</p>
-                        <p style={{"--paragraph-index": '2'} as React.CSSProperties}><span>Value:</span> {item.value}€</p>
-                        <p style={{"--paragraph-index": '3'} as React.CSSProperties}><span>Condition:</span> {item.condition}</p>
-                        <p style={{"--paragraph-index": '4'} as React.CSSProperties}><span>Quantity:</span> {item.quantity}</p>
-                        {item.grade && <p style={{"--paragraph-index": '5'} as React.CSSProperties}><span>Grade:</span> {item.grade}</p>}
+                        <p style={{"--paragraph-index": '0'} as React.CSSProperties}><span>Paid:</span> {item.paid}€</p>
+                        <p style={{"--paragraph-index": '1'} as React.CSSProperties}><span>Value:</span> {item.value}€</p>
+                        <p style={{"--paragraph-index": '2'} as React.CSSProperties}><span>Condition:</span> {item.condition}</p>
+                        <p style={{"--paragraph-index": '3'} as React.CSSProperties}><span>Quantity:</span> {item.quantity}</p>
+                        {item.grade && <p style={{"--paragraph-index": '4'} as React.CSSProperties}><span>Grade:</span> {item.grade}</p>}
                       </div>
                       <div className='mnc-cards__card-center-info--right'>
                         {item.imageId && <div className='mnc-cards__card-center-image'
@@ -205,7 +204,7 @@ export default function CollectionPage({
                     </div>
                   </div>
                 </div>
-                <div className="mnc-cards__card-bottom">
+                <div className="mnc-cards__card-labels">
                   <span className='mnc-button'>{item.serie} <span>{item.tag}</span></span>
                   <small>Release date: {cleanDate(item.release)}</small>
                 </div>

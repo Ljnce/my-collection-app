@@ -57,6 +57,12 @@ p {
   margin: 0;
 }
 
+p {
+  font-size: 16px;
+  font-weight: 300;
+  text-wrap: pretty;
+}
+
 button {
   background-color: transparent;
   border: none;
