@@ -8,6 +8,8 @@
   --body-padding: 16px;
 
   color-scheme: light dark;
+  /* --light-mode: light-dark(linear-gradient(var(--primary-color), #EFEFEF), linear-gradient(var(--primary-color), rgba(1, 1, 1, 1)));
+  --dark-mode: light-dark(#000, #fff); */
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -34,6 +36,8 @@ body {
   margin: 0;
   min-height: 100svh;
   font-family: 'League Spartan', sans-serif !important;
+  /* background-color: var(--light-mode);
+  color: var(--dark-mode); */
 }
 
 h1,
