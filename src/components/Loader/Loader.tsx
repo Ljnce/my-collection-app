@@ -6,9 +6,11 @@ export default function Loader() {
   return (
     <>
      <div className='mnc-loading'>
-        <img src={blackLogoMnc} 
-          alt="mnc-logo"
-        />
+        <div className='mnc-loading__image'>
+          <img src={blackLogoMnc} 
+            alt="mnc-logo"
+          />
+        </div>
       </div>
     </>
   );

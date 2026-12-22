@@ -91,7 +91,7 @@
     width: 80%;
     height: auto;
     border: 3px solid transparent;
-    transition: border-color 300ms linear;
+    transition: border-color var(--modal-transition-duration, 300ms) linear;
     padding: 5px;
 
     & img {

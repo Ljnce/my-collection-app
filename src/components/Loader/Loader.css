@@ -1,3 +1,9 @@
+@property --stop {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -25%;
+}
+
 .mnc-loading {
   width: 100%;
   height: 100svh;
@@ -9,14 +15,24 @@
   background-color: rgba(255, 255, 255, 0.2);
   animation: loader-in 1000ms linear forwards;
 
-  & img {
-    width: 200px;
-    background-color: rgba(255, 255, 255, 1);
+  .mnc-loading__image {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    animation: pulse-logo 2s linear infinite;
+    background: linear-gradient(
+      to right,
+      rgb(255 255 255 / 0.85) var(--stop),
+      transparent calc(var(--stop) + 25%)
+    );
+    animation: fill-to-right 2s ease infinite alternate;
+    padding: 0 20px;
+
+    & img {
+      display: block;
+      width: 200px;
+      height: auto;
+    }
   }
 }
 
@@ -27,18 +43,15 @@
   }
   100% { 
     backdrop-filter: blur(var(--backdrop-filter-value, 4px));
-  -webkit-backdrop-filter: blur(var(--backdrop-filter-value, 4px));
+    -webkit-backdrop-filter: blur(var(--backdrop-filter-value, 4px));
   }
 }
 
-@keyframes pulse-logo {
-  0% {
-    opacity: 0;
+@keyframes fill-to-right {
+  from {
+    --stop: -25%
   }
-  50% {
-    opacity: 1;
-  }
-  100% { 
-    opacity: 0;
+  to {
+    --stop: 100%;
   }
 }

@@ -17,6 +17,7 @@
 
     & button {
         color: #fff;
+        padding: 0 5px;
 
         &.active-category {
             background-color: white;
