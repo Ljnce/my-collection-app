@@ -42,37 +42,7 @@
     --border-radius: 8px;
     --cards-gap: 16px;
     --card-image-pulse-range: 10px;
-    --category-menu-height: 50px;
-}
-
-.mnc-menu {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: var(--border-width, 2px) solid var(--secondary-color);
-    background-color: rgba(18, 18, 18, 0.95);
-    color: rgba(255, 255, 255, 1);
-    padding: var(--body-padding, 16px);
-
-    .mnc-menu__left {
-        .mnc-menu__left-title {
-            font-size: 24px;
-            color: currentColor;
-        }
-    }
-
-    .mnc-menu__right {
-        display: flex;
-        gap: 8px;
-
-        .mnc-button {
-            background-color: rgba(18, 18, 18, 0.95);
-            color: currentColor;
-        }
-    }
+    --category-navbar-height: 50px;
 }
 
 .mnc-cards {
@@ -81,7 +51,7 @@
     display: grid;
     grid-template-columns: repeat(1, 1fr);
     grid-gap: var(--cards-gap, 16px);
-    padding: var(--body-padding, 12px) var(--body-padding, 12px) calc(var(--category-menu-height, 50px) + (var(--body-padding, 12px) * 2)) var(--body-padding, 12px);
+    padding: var(--body-padding, 12px) var(--body-padding, 12px) calc(var(--category-navbar-height, 50px) + (var(--body-padding, 12px) * 2)) var(--body-padding, 12px);
 
     .mnc-cards__title {}
 
@@ -236,7 +206,7 @@
     justify-content: space-around;
     align-items: center;
     width: calc(100% - (var(--body-padding, 12px) * 2));
-    height: var(--category-menu-height, 50px);
+    height: var(--category-navbar-height, 50px);
     position: fixed;
     bottom: var(--body-padding, 12px);
     left: 50%;
@@ -298,7 +268,7 @@
 
 .mnc-total-prices.open {
     opacity: 1;
-    transform: translate(-50%, calc((var(--category-menu-height, 50px) + (var(--body-padding, 12px) * 2) ) * -1));
+    transform: translate(-50%, calc((var(--category-navbar-height, 50px) + (var(--body-padding, 12px) * 2) ) * -1));
     /* the x2 is considering space between menu and total price */
 }
 

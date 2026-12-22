@@ -1,0 +1,29 @@
+.mnc-menu {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: var(--border-width, 2px) solid var(--secondary-color);
+    background-color: rgba(18, 18, 18, 0.95);
+    color: rgba(255, 255, 255, 1);
+    padding: var(--body-padding, 16px);
+
+    .mnc-menu__left {
+        .mnc-menu__left-title {
+            font-size: 24px;
+            color: currentColor;
+        }
+    }
+
+    .mnc-menu__right {
+        display: flex;
+        gap: 8px;
+
+        .mnc-button {
+            background-color: rgba(18, 18, 18, 0.95);
+            color: currentColor;
+        }
+    }
+}

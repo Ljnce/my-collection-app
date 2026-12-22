@@ -1,6 +1,6 @@
 import React, {} from 'react';
 import './Loader.css';
-import blackLogoMnc from './assets/mnc-logo.png';
+import blackLogoMnc from '../../assets/mnc-logo.png';
 
 export default function Loader() {
   return (

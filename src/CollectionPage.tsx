@@ -1,7 +1,9 @@
 import React, { useEffect, useState, useRef } from 'react';
 import './CollectionPage.css';
-import Loader from './Loader';
-import Modal from './Modal';
+import Loader from './components/Loader/Loader';
+import CollectionMenu from './components/Collection/Menu/CollectionMenu';
+import CollectionNavbar from './components/Collection/Navbar/CollectionNavbar';
+import Modal from './components/Modal/Modal';
 
 type MyCollectionData = {
   category: string;
@@ -152,17 +154,10 @@ export default function CollectionPage({
 
   return (
     <>
-      <div className="mnc-menu">
-        <div className='mnc-menu__left'>
-          <h1 className='mnc-menu__left-title'>{currentCategory}</h1>
-        </div>
-        <div className='mnc-menu__right'>
-          <div className="mnc-menu__right-total-price mnc-button" 
-            onClick={openTotalPrice}
-          > <span> $ </span> </div>
-          <button className='mnc-button' onClick={onBack}>Home</button>
-        </div>
-      </div>
+      <CollectionMenu 
+        activeCategory={currentCategory}
+        goBack={onBack}
+      />
       <div className="mnc-cards"
        style={{"--paragraphs-length": 6} as React.CSSProperties}
       >
@@ -213,16 +208,12 @@ export default function CollectionPage({
           </div>
         ))}
       </div>
-
-      <div className="mnc-categories-menu">
-        {categories.map((category, index) => (
-          <div key={index}>
-            <button onClick={() => onSetCategory(category)}
-              className={currentCategory == category ? 'active-category' : ''}
-              >{category}</button>
-          </div>
-        ))}
-      </div>
+      
+      <CollectionNavbar 
+        categories={categories}
+        activeCategory={currentCategory}
+        onSelectCategory={(selectedCategory) => onSetCategory(selectedCategory)}
+      />
 
       <div className="mnc-total-prices">
         <div className="mnc-total-prices__inner">
@@ -231,7 +222,8 @@ export default function CollectionPage({
         </div>
       </div>
 
-      <Modal src={modalImage} 
+      <Modal 
+        src={modalImage} 
         onClose={() => setModalImage(null)}
       />
     </>

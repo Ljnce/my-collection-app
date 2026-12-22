@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './App.css'
 import CollectionPage from './CollectionPage';
-import Loader from './Loader';
+import Loader from './components/Loader/Loader';
 import blackLogoMnc from './assets/mnc-logo.png';
 import whiteLogoMnc from './assets/mnc-logo-white.png';
 

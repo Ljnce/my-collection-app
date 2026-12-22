@@ -13,7 +13,7 @@ type ModalProps = {
 export default function Modal({src, onClose}: ModalProps) {
   const modalRef = useRef(null); // the current modal container
   const modalContainer = modalRef.current as HTMLElement | null;  
-  const image = modalContainer?.querySelector('.mnc-modal__image') as HTMLElement | null;
+  const image = modalContainer?.querySelector('.mnc-modal__image img') as HTMLElement | null;
 
   /*
     Method that hide the modal image
@@ -23,8 +23,13 @@ export default function Modal({src, onClose}: ModalProps) {
     beacuse we remove the img src only after
     the modal animation end for 
     prevent clear src glitch
+    !important:
+    first of all hide the border and then
+    clip image
   */
   const handleClose = () => {    
+    modalContainer?.classList.add('mnc-modal--hide-border');
+  
     const handleChangeTabAnimation = image?.animate(
       [
         { 
@@ -37,7 +42,8 @@ export default function Modal({src, onClose}: ModalProps) {
       { 
         duration: 300,
         easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-        fill: "forwards" 
+        fill: "forwards",
+        delay: 300
       },
     );
 
@@ -56,6 +62,7 @@ export default function Modal({src, onClose}: ModalProps) {
       if (e.animationName !== 'hide-modal') return;
       
       handleChangeTabAnimation?.cancel();
+      modalContainer?.classList.remove('mnc-modal--hide-border');
       modalContainer?.classList.remove('mnc-modal--close');
       modalContainer?.removeEventListener('animationend', onModalAnimationEnd);
     }

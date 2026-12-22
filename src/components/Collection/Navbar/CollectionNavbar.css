@@ -1,0 +1,26 @@
+.mnc-categories-navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: calc(100% - (var(--body-padding, 12px) * 2));
+    height: var(--category-navbar-height, 50px);
+    position: fixed;
+    bottom: var(--body-padding, 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(18, 18, 18, 0.95);
+    border-radius: var(--border-radius, 8px);
+    border-style: solid;
+    border-width: var(--border-width, 2px);
+    border-color: var(--secondary-color);
+    z-index: 10;
+
+    & button {
+        color: #fff;
+
+        &.active-category {
+            background-color: white;
+            color: #000;
+        }
+    }
+}
