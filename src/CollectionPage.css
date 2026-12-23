@@ -71,6 +71,7 @@
         }
 
         .mnc-cards__card-inner {
+            position: relative;
             display: flex;
             flex-direction: column;
             gap: var(--card-elements-gap, 10px);
@@ -79,7 +80,6 @@
 
         .mnc-cards__card-center {
             .mnc-cards__card-center-inner {
-                position: relative;
                 display: flex;
                 flex-direction: column;
                 gap: var(--card-elements-gap, 10px);
@@ -180,6 +180,12 @@
             & p span {
                 background-color: rgba(255, 255, 255, 1);
                 font-weight: 600;
+            }
+
+            .mnc-cards__card-center-starred {
+                position: absolute;
+                top: 0;
+                right: 0;
             }
         }
     }

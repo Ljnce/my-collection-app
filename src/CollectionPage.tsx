@@ -17,6 +17,7 @@ type MyCollectionData = {
   quantity: string;
   release: string;
   serie: string;
+  starred: boolean;
   tag: string;
   title: string;
   value: string;
@@ -101,6 +102,7 @@ export default function CollectionPage({
     
         const data: MyCollectionData[] = await response.json();
         setDati(data);
+        
         setTotalPrices(getTotalPrices(data));
         if (!categoryCache[currentCategory]) categoryCache.set(currentCategory, data);
 
@@ -178,6 +180,21 @@ export default function CollectionPage({
                         <p style={{"--paragraph-index": '2'} as React.CSSProperties}><span>Condition:</span> {item.condition}</p>
                         <p style={{"--paragraph-index": '3'} as React.CSSProperties}><span>Quantity:</span> {item.quantity}</p>
                         {item.grade && <p style={{"--paragraph-index": '4'} as React.CSSProperties}><span>Grade:</span> {item.grade}</p>}
+                        {
+                          item.starred &&
+                          <svg className='mnc-cards__card-center-starred' 
+                            width="16px" 
+                            height="16px" 
+                            viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <polygon points="50,6 61,35 94,35 68,56 78,89 50,70 22,89 32,56 6,35 39,35" 
+                              fill="#000000" 
+                              stroke="#FFFFFF" 
+                              strokeWidth="3" 
+                              strokeLinejoin="round" 
+                            />
+                          </svg>
+                        }
                       </div>
                       <div className='mnc-cards__card-center-info--right'>
                         {item.imageId && <div className='mnc-cards__card-center-image'
