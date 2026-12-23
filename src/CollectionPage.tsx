@@ -66,12 +66,6 @@ export default function CollectionPage({
       value: data.reduce((acc, dato) => acc + +dato.value, 0),
     }
   }
-  
-  const openTotalPrice = (e) => {
-    const totalPricesContainer = document.querySelector('.mnc-total-prices') as HTMLElement | null;
-    // const totalPricesContainer = document.querySelector<HTMLElement>('.mnc-total-prices'); alternativa
-    totalPricesContainer?.classList.toggle('open')
-  }
 
   const ontransitionend = (e) => {
     if (e.propertyName !== 'grid-template-rows') return;

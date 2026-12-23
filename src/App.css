@@ -2,12 +2,14 @@
   height: 100svh;
 
   .mnc-categories__logo {
+    --logo-transitions-timing: 1000ms;
+    --logo-trantisions-timing-function: linear;
     position: absolute;
     width: 150px;
     bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
-    animation: fade-in var(--transitions-timing, 300ms) var(--trantisions-timing-function) backwards;
+    animation: fade var(--logo-transitions-timing, 1000ms) var(--logo-trantisions-timing-function, linear) both;
 
     & img {
       width: 100%;
@@ -15,7 +17,7 @@
   }
   
   .mnc-categories__list {
-    width: 100%;
+    width: max-content;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -24,14 +26,63 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--element-gap, 24px);
-  
-    & button {
-      background-color: rgba(255, 255, 255, 1);
-      border: initial;
-      color: #000;
-      font-size: 30px;
-      font-weight: 600;
+    gap: 35px;
+
+    .mnc-categories__list-button {
+      width: 100%;
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        box-shadow: 0 0 32px color-mix(in srgb, var(--secondary-color) 80%, transparent);
+        animation: pulse-opacity 4s infinite ease-in-out;
+        pointer-events: none;
+      }
+
+      & button {
+        width: 100%;
+        background-color: rgba(255, 255, 255, 1);
+        border-radius: 4px;
+        color: #000;
+        font-size: 30px;
+        font-weight: 400;
+        padding: 2px 12px;
+
+        & span {
+          font-size: 14px;
+          font-weight: 200;
+          margin-left: 10px;
+          vertical-align: super;
+        }
+      }
     }
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%, 0);
+  }
+}
+
+@keyframes pulse-opacity {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.99); /* Parte leggermente raccolta */
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.01); /* Si espande leggermente sfumando verso l'esterno */
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(0.99); /* Ritorna delicatamente allo stato iniziale */
   }
 }

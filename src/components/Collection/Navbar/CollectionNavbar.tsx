@@ -5,7 +5,7 @@ type CategoryNavbarProps = {
     categories: any[];
     activeCategory: string;
     onSelectCategory: (category: string) => void;
-  };
+};
 
 export default function CollectionNavbar({
         categories,
@@ -19,10 +19,10 @@ export default function CollectionNavbar({
                 {categories.map((category, index) => (
                     <div key={index}>
                         <button 
-                            onClick={() => onSelectCategory(category)}
-                            className={activeCategory == category ? 'active-category' : ''}
+                            onClick={() => onSelectCategory(category.name)}
+                            className={activeCategory == category.name ? 'active-category' : ''}
                         >
-                            {category}
+                            {category.name}
                         </button>
                     </div>
                 ))}

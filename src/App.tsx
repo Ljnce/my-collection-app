@@ -5,7 +5,7 @@ import Loader from './components/Loader/Loader';
 import blackLogoMnc from './assets/mnc-logo.png';
 import whiteLogoMnc from './assets/mnc-logo-white.png';
 
-type Categories = string[];
+type Categories = any[];
 
 const API_TOKEN = import.meta.env.VITE_API_TOKEN;
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_SCRIPT_URL;
@@ -15,7 +15,7 @@ const lightColorScheme = window?.matchMedia('(prefers-color-scheme: light)');
 export default function App() {
   // Se è null mostri la Home, se ha un valore (es. "carte") mostri la pagina della collezione
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [categories, setCategories] = useState<Categories[]>([]);
+  const [categories, setCategories] = useState<Categories>({});
   const [loading, setLoading] = useState<boolean>(true);
   const [errore, setErrore] = useState<string | null>(null);
 
@@ -26,7 +26,19 @@ export default function App() {
         if (!response.ok) throw new Error("Errore di rete");
 
         const categories = (await response.json()) as Categories[];
-        setCategories(categories);
+
+        const uniqueCategories = categories.reduce((acc, category) => {
+          const key = category;
+          acc[key] = (acc[key] || 0) + 1;
+          return acc;
+        }, {})
+        
+        const cleanedUniqueCategories = Object.entries(uniqueCategories).map(([name, count]) => ({
+          name,
+          count,
+        }));
+        
+        setCategories(cleanedUniqueCategories);
         
       } catch (err) {
         setErrore("Impossibile caricare i dati.");
@@ -64,8 +76,13 @@ export default function App() {
       <div className="mnc-categories">
         <div className="mnc-categories__list">
           {categories.map((category, index) => (
-            <div key={index}>
-              <button onClick={() => setSelectedCategory(category)}>{category}</button>
+            <div 
+              key={index}
+              className="mnc-categories__list-button"
+            >
+              <button onClick={() => setSelectedCategory(category.name)}>{category.name}
+                <span>(+{category.count})</span>
+                </button>
             </div>
           ))}
         </div>

@@ -16,8 +16,10 @@
     z-index: 10;
 
     & button {
+        width: 100%;
+        border-radius: 4px;
         color: #fff;
-        padding: 0 5px;
+        padding: 2px 5px;
 
         &.active-category {
             background-color: white;
