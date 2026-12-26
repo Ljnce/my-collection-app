@@ -4,7 +4,7 @@ import './CollectionMenu.css';
 type CategoryMenuProps = {
     activeCategory: string;
     goBack: () => void;
-  };
+};
 
 export default function CollectionMenu({
     activeCategory,

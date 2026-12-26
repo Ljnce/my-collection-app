@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import './App.css'
+import Index from './components/Index/Index'
 import CollectionPage from './CollectionPage';
 import Loader from './components/Loader/Loader';
-import blackLogoMnc from './assets/mnc-logo.png';
-import whiteLogoMnc from './assets/mnc-logo-white.png';
 
 type Categories = any[];
 
@@ -72,26 +71,9 @@ export default function App() {
   }
 
   return (
-    <>
-      <div className="mnc-categories">
-        <div className="mnc-categories__list">
-          {categories.map((category, index) => (
-            <div 
-              key={index}
-              className="mnc-categories__list-button"
-            >
-              <button onClick={() => setSelectedCategory(category.name)}>{category.name}
-                <span>(+{category.count})</span>
-                </button>
-            </div>
-          ))}
-        </div>
-        <div className="mnc-categories__logo">
-          <img src={lightColorScheme?.matches ? blackLogoMnc : whiteLogoMnc} 
-            alt="mnc-logo"
-          />
-        </div>
-      </div>
-    </>
+    <Index
+      categories={categories}
+      onSelectCategory={(category) => setSelectedCategory(category)}
+    />
   );
 }

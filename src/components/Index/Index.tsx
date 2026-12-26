@@ -1,0 +1,40 @@
+import React, {} from 'react';
+import blackLogoMnc from '../../assets/mnc-logo.png';
+import whiteLogoMnc from '../../assets/mnc-logo-white.png';
+
+type IndexProps = {
+  categories: any[];
+  onSelectCategory: (category: string) => void; 
+};
+
+const lightColorScheme = window?.matchMedia('(prefers-color-scheme: light)');
+
+export default function App({
+    categories,
+    onSelectCategory
+  }:IndexProps) 
+  {
+  return (
+    <>
+      <div className="mnc-categories">
+        <div className="mnc-categories__list">
+          {categories.map((category, index) => (
+            <div 
+              key={index}
+              className="mnc-categories__list-button"
+            >
+              <button onClick={() => onSelectCategory(category.name)}>{category.name}
+                <span>(+{category.count})</span>
+                </button>
+            </div>
+          ))}
+        </div>
+        <div className="mnc-categories__logo">
+          <img src={lightColorScheme?.matches ? blackLogoMnc : whiteLogoMnc} 
+            alt="mnc-logo"
+          />
+        </div>
+      </div>
+    </>
+  );
+}

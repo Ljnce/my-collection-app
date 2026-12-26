@@ -7,6 +7,7 @@ import Modal from './components/Modal/Modal';
 
 type MyCollectionData = {
   category: string;
+  comingSoon?: string;
   condition: string;
   description: string;
   imageId?: string;
@@ -102,6 +103,8 @@ export default function CollectionPage({
     
         const data: MyCollectionData[] = await response.json();
         setDati(data);
+        console.log(data);
+        
         
         setTotalPrices(getTotalPrices(data));
         if (!categoryCache[currentCategory]) categoryCache.set(currentCategory, data);
@@ -160,7 +163,7 @@ export default function CollectionPage({
         {dati.map((item, index) => (
           <div key={index}
             onClick={showDescription}
-            className="mnc-cards__card"
+            className={`mnc-cards__card ${item.comingSoon ? 'mnc-coming-soon' : ''}`}
             style={{"--card-index": index} as React.CSSProperties}
           >
             <div className="mnc-cards__card-wrapper">
@@ -200,7 +203,7 @@ export default function CollectionPage({
                         {item.imageId && <div className='mnc-cards__card-center-image'
                             onClick={(e) => {
                               e.stopPropagation();
-                              setModalImage(item.imageId);
+                              setModalImage(item.imageid);
                             }}
                           >
                             <img src={item.imageId} alt={item.title} />
