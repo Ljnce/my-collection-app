@@ -3,17 +3,18 @@ import React,
   useEffect, 
   useRef
 } from 'react';
+import Carousel from '../Carousel/Carousel';
 import './Modal.css';
 
 type ModalProps = {
-  src: string;
+  src?: string | string[] | null;
   onClose: () => void;
 };
 
 export default function Modal({src, onClose}: ModalProps) {
   const modalRef = useRef(null); // the current modal container
   const modalContainer = modalRef.current as HTMLElement | null;  
-  const image = modalContainer?.querySelector('.mnc-modal__image img') as HTMLElement | null;
+  const image = modalContainer?.querySelector('.mnc-modal__content img') as HTMLElement | null;
 
   /*
     Method that hide the modal image
@@ -109,10 +110,17 @@ export default function Modal({src, onClose}: ModalProps) {
           </svg>
         </span>
 
-        <div className="mnc-modal__image">
-          <img src={src} 
-            alt="mnc-logo"
-          />
+        <div className="mnc-modal__content">
+          {Array.isArray(src) ? (
+              <Carousel 
+                carouselCards={src}
+              />
+            ) : (
+              <img src={src} 
+                alt="mnc-logo"
+              />
+            )
+          }
         </div>
       </div>
     </>

@@ -1,0 +1,10 @@
+.mnc-hype-elements {
+    position: fixed;
+    right: var(--body-padding, 12px);
+    bottom: calc((var(--category-navbar-height, 50px) + (var(--body-padding, 12px) * 2)));
+    z-index: 2;
+
+    & svg {
+        fill: var(--primary-color);
+    }
+}

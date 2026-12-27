@@ -9,7 +9,7 @@
   
 @layer supportAnchor {
   @supports (anchor-name: --a) and (top: anchor(top)) {
-    .mnc-modal__image {
+    .mnc-modal__content {
       anchor-name: --image-anchor;
     }
 
@@ -61,7 +61,7 @@
   &.mnc-modal--open {
     animation: show-modal var(--modal-transition-duration, 300ms) var(--modal-transition-timing-function, cubic-bezier(0.32, 0, 0.67, 0)) forwards;
 
-    .mnc-modal__image {
+    .mnc-modal__content {
       border-color: var(--primary-color);
 
       & img {
@@ -71,7 +71,7 @@
   }
 
   &.mnc-modal--hide-border {
-    .mnc-modal__image {
+    .mnc-modal__content {
       border-color: transparent;
     }
   }
@@ -87,7 +87,7 @@
     color: var(--modal-close-icon-color, #000);
   }
 
-  .mnc-modal__image {
+  .mnc-modal__content {
     width: 80%;
     height: auto;
     border: 3px solid transparent;

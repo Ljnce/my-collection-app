@@ -4,6 +4,7 @@ import Loader from './components/Loader/Loader';
 import CollectionMenu from './components/Collection/Menu/CollectionMenu';
 import CollectionNavbar from './components/Collection/Navbar/CollectionNavbar';
 import Modal from './components/Modal/Modal';
+import OnFireCollection from './components/Collection/OnFireCollection/onFireCollection';
 
 type MyCollectionData = {
   category: string;
@@ -45,10 +46,11 @@ export default function CollectionPage({
   }: CollezionePageProps) {
   const [dati, setDati] = useState<MyCollectionData[]>([]);
   const [totalPrices, setTotalPrices] =  useState<object>({});
+  const [topImages, setTopImages] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [modalImage, setModalImage] = useState<string | null>(null);
+  const [modalImage, setModalImage] = useState<string | string[] | null>(null);
   const [errore, setErrore] = useState<string | null>(null);
-  const isTransitionInProgress = useRef(false); // use .current for the ref; ref help to maintain the same result on re-render  
+  const isTransitionInProgress = useRef(false); // use .current for the ref; ref help to maintain the same result on re-render
 
   const formatted = new Intl.DateTimeFormat("it-IT", {
     day: "2-digit",
@@ -90,7 +92,7 @@ export default function CollectionPage({
     const cachedData = categoryCache.get(currentCategory);
     if (cachedData) return;
 
-    setLoading(true)
+    setLoading(true);
 
     async function getCollectionByCategory() {
       try {
@@ -103,11 +105,12 @@ export default function CollectionPage({
     
         const data: MyCollectionData[] = await response.json();
         setDati(data);
-        console.log(data);
-        
-        
         setTotalPrices(getTotalPrices(data));
         if (!categoryCache[currentCategory]) categoryCache.set(currentCategory, data);
+
+        // Get top images
+        const getTopImages = data.filter((dati, i) => dati.starred && dati.imageId).map((starred) => starred.imageId) as string[];
+        setTopImages(getTopImages);        
 
         setLoading(false);
         return data;
@@ -162,7 +165,9 @@ export default function CollectionPage({
       >
         {dati.map((item, index) => (
           <div key={index}
-            onClick={showDescription}
+            onClick={!item.comingSoon ? showDescription : undefined}
+            role={!item.comingSoon ? 'button' : undefined}
+            tabIndex={!item.comingSoon ? 0 : undefined}
             className={`mnc-cards__card ${item.comingSoon ? 'mnc-coming-soon' : ''}`}
             style={{"--card-index": index} as React.CSSProperties}
           >
@@ -203,7 +208,7 @@ export default function CollectionPage({
                         {item.imageId && <div className='mnc-cards__card-center-image'
                             onClick={(e) => {
                               e.stopPropagation();
-                              setModalImage(item.imageid);
+                              setModalImage(item.imageId);
                             }}
                           >
                             <img src={item.imageId} alt={item.title} />
@@ -236,7 +241,13 @@ export default function CollectionPage({
         </div>
       </div>
 
-      <Modal 
+      {topImages.length > 0 &&
+        <OnFireCollection
+          openModal={() => setModalImage(topImages)}
+        />
+      }
+
+      <Modal
         src={modalImage} 
         onClose={() => setModalImage(null)}
       />
