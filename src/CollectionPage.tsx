@@ -51,6 +51,7 @@ export default function CollectionPage({
   const [modalImage, setModalImage] = useState<string | string[] | null>(null);
   const [errore, setErrore] = useState<string | null>(null);
   const isTransitionInProgress = useRef(false); // use .current for the ref; ref help to maintain the same result on re-render
+  const apiToken = localStorage.getItem('my_api_token') as string;
 
   const formatted = new Intl.DateTimeFormat("it-IT", {
     day: "2-digit",
@@ -97,8 +98,8 @@ export default function CollectionPage({
     async function getCollectionByCategory() {
       try {
         const url = currentCategory 
-          ? `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}&category=${encodeURIComponent(currentCategory)}` 
-          : `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(API_TOKEN)}`;    
+          ? `${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(apiToken)}&category=${encodeURIComponent(currentCategory)}` 
+          : `${GOOGLE_SCRIPT_URL}`;    
     
         const response = await fetch(url);
         if (!response.ok) throw new Error("Errore nel recupero dei dati dal foglio");
@@ -131,6 +132,10 @@ export default function CollectionPage({
     if (cachedData) {
       setDati(cachedData);
       setTotalPrices(getTotalPrices(cachedData));
+      // Get top images
+      const getTopImages = cachedData.filter((dati, i) => dati.starred && dati.imageId).map((starred) => starred.imageId) as string[];
+      setTopImages(getTopImages);        
+    
       const cardsContainer = document.querySelector<HTMLElement>('.mnc-cards');
       cardsContainer?.classList.add('mnc-cards--from-cache');
       const handleChangeTabAnimation = cardsContainer?.animate(

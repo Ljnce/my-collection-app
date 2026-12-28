@@ -16,6 +16,14 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+
+  --svh: 95vh;
+}
+
+@supports (height: 100svh) {
+  :root {
+    --svh: 100svh;
+  }
 }
 
 @media (prefers-color-scheme: dark) {

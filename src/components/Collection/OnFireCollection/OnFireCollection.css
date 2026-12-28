@@ -6,5 +6,9 @@
 
     & svg {
         fill: var(--primary-color);
+        filter: 
+        drop-shadow(0 -1px 1px var(--secondary-color))
+        drop-shadow(0 -3px 3px var(--primary-color));  
+        transform-origin: 50% 85%;
     }
 }

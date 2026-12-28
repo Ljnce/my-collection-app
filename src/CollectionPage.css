@@ -76,7 +76,7 @@
                 align-content: center;
                 text-align: center;
                 color: rgba(255, 255, 255, 1);
-                background-color: rgba(0, 0, 0, 0.6);
+                background-color: rgba(0, 0, 0, 0.5);
                 backdrop-filter: blur(4px);
                 -webkit-backdrop-filter: blur(4px);
                 border-radius: var(--border-radius, 8px);
