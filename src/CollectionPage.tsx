@@ -46,7 +46,7 @@ export default function CollectionPage({
   }: CollezionePageProps) {
   const [dati, setDati] = useState<MyCollectionData[]>([]);
   const [totalPrices, setTotalPrices] =  useState<object>({});
-  const [topImages, setTopImages] = useState<string[]>([]);
+  const [topImages, setTopImages] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [modalImage, setModalImage] = useState<string | string[] | null>(null);
   const [errore, setErrore] = useState<string | null>(null);
@@ -110,7 +110,11 @@ export default function CollectionPage({
         if (!categoryCache[currentCategory]) categoryCache.set(currentCategory, data);
 
         // Get top images
-        const getTopImages = data.filter((dati, i) => dati.starred && dati.imageId).map((starred) => starred.imageId) as string[];
+        const getTopImages = data.filter((dati, i) => dati.starred && dati.imageId).map(({ imageId, serie }) => ({
+          imageId,
+          serie,
+        }));
+      
         setTopImages(getTopImages);        
 
         setLoading(false);
@@ -133,7 +137,11 @@ export default function CollectionPage({
       setDati(cachedData);
       setTotalPrices(getTotalPrices(cachedData));
       // Get top images
-      const getTopImages = cachedData.filter((dati, i) => dati.starred && dati.imageId).map((starred) => starred.imageId) as string[];
+      // Get top images
+      const getTopImages = cachedData.filter((dati, i) => dati.starred && dati.imageId).map(({ imageId, serie }) => ({
+        imageId,
+        serie,
+      }));
       setTopImages(getTopImages);        
     
       const cardsContainer = document.querySelector<HTMLElement>('.mnc-cards');

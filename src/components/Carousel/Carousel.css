@@ -20,6 +20,7 @@
     aspect-ratio: 1/1;
     scroll-snap-align: center;
     flex: 0 0 100%;
+    position: relative;
 
     .mnc-carousel__card-image {
       width: 100%;
@@ -31,6 +32,22 @@
       width: auto;
       object-fit: contain;
       display: block;
+    }
+
+    .mnc-carousel__card-serie {
+      width: max-content;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+
+      h3 {
+        font-size: 38px;
+      }
     }
   }
 }

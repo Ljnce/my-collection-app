@@ -1,13 +1,13 @@
 import React, {} from 'react';
 import './OnFireCollection.css';
 
-type CategoryMenuProps = {
+type OnFireCollectionProps = {
     openModal: () => void;
 };
 
 export default function OnFireCollection({
     openModal
-    }:CategoryMenuProps ) {
+    }:OnFireCollectionProps) {
 
     return (
         <>

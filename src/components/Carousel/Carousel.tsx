@@ -6,7 +6,7 @@ import React,
 import './Carousel.css';
 
 type CarouselProps = {
-  carouselCards: string[];
+  carouselCards: any[];
 };
 
 export default function Carousel({carouselCards}: CarouselProps) {
@@ -19,7 +19,7 @@ export default function Carousel({carouselCards}: CarouselProps) {
   */
   useEffect(() => {
 
-  }, [carouselCards]);
+  },[carouselCards]);
 
   return (
     <>
@@ -33,11 +33,14 @@ export default function Carousel({carouselCards}: CarouselProps) {
               key={index}
               className="mnc-carousel__card"
             >
-            <div className="mnc-carousel__card-image">
-              <img src={carouselCard} 
-                alt="mnc-logo"
-              />
-            </div>
+              <div className="mnc-carousel__card-image">
+                <img src={carouselCard.imageId} 
+                  alt={carouselCard.title}
+                />
+              </div>
+              <div className="mnc-carousel__card-serie">
+                <h3>{carouselCard.serie}</h3>
+              </div>
             </div>
           ))}
         </div>
