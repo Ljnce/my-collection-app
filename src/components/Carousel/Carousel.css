@@ -45,7 +45,7 @@
       background-clip: text;
       color: transparent;
 
-      h3 {
+      & h3 {
         font-size: 38px;
       }
     }
