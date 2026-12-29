@@ -25,5 +25,9 @@
             background-color: white;
             color: #000;
         }
+
+        &:not(.active-category) {
+            border: 1px solid #fff;
+        }
     }
 }

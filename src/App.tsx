@@ -27,18 +27,14 @@ export default function App() {
   };
 
   useEffect(() => {
-    if (!apiToken) return;
-    console.log(apiToken);
-    
+    if (!apiToken) return;    
     
     async function getCategories() {
       try {
         const response = await fetch(`${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(apiToken)}&action=categories`); //no store for prevent file update cache
         if (!response.ok) throw new Error("Errore di rete");
 
-        const categories = (await response.json()) as Categories[];
-        console.log(categories);
-        
+        const categories = (await response.json()) as Categories[];        
 
         if (categories.error) {
           setError('Token non valido o scaduto');

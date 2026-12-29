@@ -24,9 +24,9 @@ export default function CollectionMenu({
                     <h1 className='mnc-menu__left-title'>{activeCategory}</h1>
                 </div>
                 <div className='mnc-menu__right'>
-                    <div className="mnc-menu__right-total-price mnc-button" 
+                    <button className="mnc-menu__right-total-price mnc-button" 
                         onClick={openTotalPrice}
-                    > <span> My bank </span> </div>
+                    > <span> My bank </span> </button>
                     <button className='mnc-button' onClick={goBack}>Home</button>
                 </div>
             </div>
