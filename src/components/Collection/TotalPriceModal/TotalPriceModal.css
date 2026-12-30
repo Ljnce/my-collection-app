@@ -1,0 +1,43 @@
+.mnc-total-prices {
+    --total-prices-bk-color: rgba(0, 0, 0, 0.7);
+    --total-prices-gap: 8px;
+    --totla-prices-height: 60px;
+    --total-price-transition-duration: 600ms;
+    --total-price-transition-timing-function: linear;
+    width: calc(100% - (var(--body-padding, 12px) * 2));
+    height: var(--total-prices-height, 60px);
+    position: fixed;
+    bottom: 0; 
+    left: 50%;
+    background-color: rgba(18, 18, 18, 0.95);
+    border-radius: var(--border-radius, 8px);
+    border-style: solid;
+    border-width: var(--border-width, 2px);
+    border-color: var(--secondary-color);
+    opacity: 0;
+    /* transform: translate(-50%, calc(var(--total-prices-height, 60px) + var(--body-padding, 12px) + var(--border-width, 2px))); */
+    transform: translate(-50%, 100%);
+    transition: opacity var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear),
+        transform var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear);
+    z-index: 9;
+
+    .mnc-total-prices__inner {
+        height: 100%;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        color: #fff;
+    }
+    
+    .mnc-total-prices__paid,
+    .mnc-total-prices__value {
+        display: block;
+        font-weight: 700;
+    }
+}
+
+.mnc-total-prices.open {
+    opacity: 1;
+    transform: translate(-50%, calc((var(--category-navbar-height, 50px) + (var(--body-padding, 12px) * 2) ) * -1));
+    /* the x2 is considering space between menu and total price */
+}

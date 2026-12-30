@@ -17,7 +17,7 @@ export default function Login({
     try {
       e.preventDefault();
       if (!inputToken.trim()) throw new Error("Input error")
-      localStorage.setItem('my_api_token', inputToken.trim());
+      localStorage.setItem('mnerdc_token', inputToken.trim());
       onSetApiToken(inputToken.trim());
       setInputToken('');
     } catch (errore) {

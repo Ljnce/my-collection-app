@@ -5,7 +5,7 @@
     z-index: 2;
 
     & svg {
-        fill: var(--primary-color);
+        fill: color-mix(in srgb, var(--primary-color) 50%, transparent);
         filter: 
         drop-shadow(0 -1px 1px var(--secondary-color))
         drop-shadow(0 -3px 3px var(--primary-color));  

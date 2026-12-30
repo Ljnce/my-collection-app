@@ -8,11 +8,13 @@ import Login from './components/Login/Login'
 type Categories = any[];
 
 const GOOGLE_SCRIPT_URL = import.meta.env.VITE_SCRIPT_URL;
+const MNERDC_TOKEN = 'mnerdc_token'
+const MNERDC_BASE_CATEGORIES_CACHE_KEY = 'mnerdc_categories_cache';
 
 const lightColorScheme = window?.matchMedia('(prefers-color-scheme: light)');
 
 export default function App() {
-  const [apiToken, setApiToken] = useState(() => localStorage.getItem('my_api_token') || '');
+  const [apiToken, setApiToken] = useState(() => localStorage.getItem(MNERDC_TOKEN) || '');
   // Se è null mostri la Home, se ha un valore (es. "carte") mostri la pagina della collezione
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [categories, setCategories] = useState<Categories>({});
@@ -21,23 +23,28 @@ export default function App() {
 
   // Funzione di logout passabile anche ad altri componenti (es. Header/Navbar)
   const handleLogout = () => {
-    localStorage.removeItem('my_api_token');
+    localStorage.removeItem(MNERDC_TOKEN);
     setApiToken('');
     setCategories([]);
   };
 
   useEffect(() => {
-    if (!apiToken) return;    
+    if (!apiToken) return;
     
     async function getCategories() {
       try {
+        const cachedData = localStorage.getItem(`${MNERDC_BASE_CATEGORIES_CACHE_KEY}`);
+    
+        if (cachedData) {
+          setCategories(JSON.parse(cachedData));      
+          return;
+        }
+  
         const response = await fetch(`${GOOGLE_SCRIPT_URL}?token=${encodeURIComponent(apiToken)}&action=categories`); //no store for prevent file update cache
         if (!response.ok) throw new Error("Errore di rete");
 
         const categories = (await response.json()) as Categories[];
-        console.log(categories);
         
-
         if (categories.error) {
           setError('Token non valido o scaduto');
           handleLogout(); // Svuota il token errato e rimostra il Login
@@ -57,6 +64,8 @@ export default function App() {
         
         setCategories(cleanedUniqueCategories);
         setError('');
+
+        if (!localStorage.getItem(`${MNERDC_BASE_CATEGORIES_CACHE_KEY}`)) localStorage.setItem(`${MNERDC_BASE_CATEGORIES_CACHE_KEY}`, JSON.stringify(cleanedUniqueCategories));
         
       } catch (err) {
         setError("Impossibile caricare i dati.");
