@@ -19,6 +19,7 @@
   --light-mode-color: #000;
   --dark-mode:  linear-gradient(var(--primary-color), rgba(1, 1, 1, 1));
   --dark-mode-color: #fff;
+  --max-width: 768px;
   --primary-color: #f28400;
   --secondary-color: #ffb84d;
   --body-padding: 16px;
@@ -57,8 +58,8 @@
 }
 
 body {
-  margin: 0;
-  max-width: 768px;
+  margin: 0 auto;
+  max-width: var(--max-width, 768px);
   min-height: 100svh;
   font-family: 'League Spartan', sans-serif !important;
   /* background-color: var(--light-mode);
@@ -93,6 +94,7 @@ p {
 
 button {
   border: none;
+  color: rgba(0, 0, 0, 1);
   font-size: 16px;
   font-weight: 400;
   font-family: inherit;

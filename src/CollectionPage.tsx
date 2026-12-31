@@ -48,7 +48,7 @@ export default function CollectionPage({
   const [dati, setDati] = useState<MyCollectionData[]>([]);
   const [totalPrices, setTotalPrices] =  useState<object>({});
   const [topImages, setTopImages] = useState<any[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const [modalImage, setModalImage] = useState<string | string[] | null>(null);
   const [errore, setErrore] = useState<string | null>(null);
   const apiToken = localStorage.getItem('mnerdc_token') as string;
@@ -80,7 +80,7 @@ export default function CollectionPage({
 
   useEffect(() => {
     // const cachedData = categoryCache.get(currentCategory);
-    const cachedData = localStorage.getItem(`${MNERDC_BASE_CATEGORY_CACHE_KEY}_${currentCategory}`)
+    const cachedData = localStorage.getItem(`${MNERDC_BASE_CATEGORY_CACHE_KEY}_${currentCategory}`);
     if (cachedData) return;    
 
     setLoading(true);
@@ -132,6 +132,8 @@ export default function CollectionPage({
         ],
         { duration: 800, fill: "forwards" },
       );
+
+      setLoading(false);
 
       return () => handleChangeTabAnimation?.cancel();
     }

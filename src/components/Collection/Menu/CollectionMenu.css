@@ -1,14 +1,27 @@
 .mnc-menu {
     --button-bk-color: rgba(255, 255, 255, 1);
+    max-width: var(--max-width, 768px);
     position: sticky;
     top: 0;
     z-index: 10;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: var(--border-width, 2px) solid var(--secondary-color);
     background-color: rgba(18, 18, 18, 0.95);
     padding: var(--body-padding, 16px);
+
+    &::after {
+        content: '';
+        width: 100%;
+        height: var(--border-width, 2px);
+        background-color: var(--secondary-color);
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        transform-origin: left;
+        animation: scale-x linear backwards;
+        animation-timeline: scroll();
+    }
 
     .mnc-menu__left {
         .mnc-menu__left-title {
@@ -22,8 +35,35 @@
         gap: 8px;
 
         .mnc-button {
-            color: currentColor;
             text-transform: uppercase;
         }
     }
+}
+
+@supports not (animation-timeline: view()) {
+    .mnc-menu {
+        border-bottom: var(--border-width, 2px) solid var(--secondary-color);
+    }
+}
+
+@supports (animation-timeline: view()) {
+    .mnc-menu {
+        &::after {
+            content: '';
+            width: 100%;
+            height: var(--border-width, 2px);
+            background-color: var(--secondary-color);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            transform-origin: left;
+            animation: progress-x linear backwards;
+            animation-timeline: scroll();
+        }
+    }
+}
+
+@keyframes progress-x {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
 }

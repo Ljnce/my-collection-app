@@ -19,6 +19,7 @@
     transform: translate(-50%, 100%);
     transition: opacity var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear),
         transform var(--total-price-transition-duration, 300ms) var(--total-price-transition-timing-function, linear);
+    max-width: var(--max-width, 768px);
     z-index: 9;
 
     .mnc-total-prices__inner {
