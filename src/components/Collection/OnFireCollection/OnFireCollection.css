@@ -5,10 +5,49 @@
     z-index: 2;
 
     & svg {
-        fill: color-mix(in srgb, var(--primary-color) 50%, transparent);
+        fill: color-mix(in srgb, var(--primary-color) var(--increment), transparent);
         filter: 
-        drop-shadow(0 -1px 1px var(--secondary-color))
-        drop-shadow(0 -3px 3px var(--primary-color));  
+            drop-shadow(0 -1px 1px var(--secondary-color))
+            drop-shadow(0 -3px 3px var(--primary-color));  
         transform-origin: 50% 85%;
     }
 }
+
+@supports not (animation-timeline: view()) {
+    @property --increment {
+        syntax: '<percentage>';
+        inherits: false;
+        initial-value: 80%;
+    }
+
+    .mnc-hype-elements {
+        & svg {
+            --increment: 80%;
+        }
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @property --increment {
+        syntax: '<percentage>';
+        inherits: false;
+        initial-value: 20%;
+    }
+
+    .mnc-hype-elements {
+        & svg {
+            animation: fill-logo ease both;
+            animation-timeline: scroll();
+        }
+    }
+}
+
+@keyframes fill-logo {
+    from {
+      --increment: 20%
+    }
+    to {
+      --increment: 80%;
+    }
+}
+  

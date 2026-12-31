@@ -1,4 +1,4 @@
-@property --stop {
+@property --increment {
   syntax: '<percentage>';
   inherits: false;
   initial-value: -25%;
@@ -22,8 +22,8 @@
     transform: translate(-50%, -50%);
     background: linear-gradient(
       to right,
-      rgb(255 255 255 / 0.85) var(--stop),
-      transparent calc(var(--stop) + 25%)
+      rgb(255 255 255 / 0.85) var(--increment),
+      transparent calc(var(--increment) + 25%)
     );
     animation: fill-to-right 2s ease infinite alternate;
     padding: 0 20px;
@@ -49,9 +49,9 @@
 
 @keyframes fill-to-right {
   from {
-    --stop: -25%
+    --increment: -25%
   }
   to {
-    --stop: 100%;
+    --increment: 100%;
   }
 }

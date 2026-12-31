@@ -1,15 +1,15 @@
 .mnc-categories {
+  --logo-transitions-timing: 500ms;
+  --logo-trantisions-timing-function: linear;
   height: 100svh;
 
   .mnc-categories__logo {
-    --logo-transitions-timing: 1000ms;
-    --logo-trantisions-timing-function: linear;
     position: absolute;
     width: 150px;
     bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
-    animation: fade var(--logo-transitions-timing, 1000ms) var(--logo-trantisions-timing-function, linear) both;
+    animation: fade-in-logo var(--logo-transitions-timing, 500ms) var(--logo-trantisions-timing-function, linear) both;
 
     & img {
       width: 100%;
@@ -26,7 +26,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 35px;
+    gap: 30px;
+    animation: fade-in-list calc(var(--logo-transitions-timing, 500ms) / 2) var(--logo-trantisions-timing-function, linear) var(--logo-transitions-timing, 500ms) both;
 
     .mnc-categories__list-button {
       --button-bk-color: rgba(255, 255, 255, 1);
@@ -43,11 +44,11 @@
       }
 
       & button {
-        border-color: transparent;;
+        border-color: transparent;
         width: 100%;
         border-radius: 4px;
-        font-size: 30px;
-        font-weight: 400;
+        font-size: 26px;
+        font-weight: 700;
         padding: 2px 12px;
 
         & span {
@@ -61,7 +62,7 @@
   }
 }
 
-@keyframes fade {
+@keyframes fade-in-logo {
   from {
     opacity: 0;
     transform: translate(-50%, 100px);
@@ -69,6 +70,15 @@
   to {
     opacity: 1;
     transform: translateY(-50%, 0);
+  }
+}
+
+@keyframes fade-in-list {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
