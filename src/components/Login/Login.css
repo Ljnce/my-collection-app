@@ -11,7 +11,7 @@
     font-size: 32px;
   }
 
-  form {
+  & form {
     --button-bk-color: rgba(255, 255, 255, 1);
     display: flex;
   }
