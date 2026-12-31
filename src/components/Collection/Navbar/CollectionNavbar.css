@@ -16,6 +16,7 @@
     z-index: 10;
 
     & button {
+        --button-bk-color: transparent;
         width: 100%;
         border-radius: 4px;
         color: #fff;

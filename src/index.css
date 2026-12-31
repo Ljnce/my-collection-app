@@ -1,3 +1,19 @@
+@layer buttonBackground, activeButtonBackgrond;
+
+@layer buttonBackground {
+  .mnc-button {
+    background-color: var(--button-bk-color, rgba(255, 255, 255, 1));
+  }
+}
+  
+@layer activeButtonBackgrodund {
+  .mnc-button {
+    &:active {
+      background-color: color-mix(in srgb, var(--primary-color) 80%, transparent);
+    }
+  }
+}
+
 :root {
   --light-mode: linear-gradient(var(--primary-color), #EFEFEF);
   --light-mode-color: #000;
@@ -42,6 +58,7 @@
 
 body {
   margin: 0;
+  max-width: 768px;
   min-height: 100svh;
   font-family: 'League Spartan', sans-serif !important;
   /* background-color: var(--light-mode);
@@ -54,8 +71,7 @@ h3,
 h4,
 h5,
 h6,
-p,
-button {
+p {
   color: currentColor;
 }
 
@@ -76,7 +92,6 @@ p {
 }
 
 button {
-  background-color: transparent;
   border: none;
   font-size: 16px;
   font-weight: 400;

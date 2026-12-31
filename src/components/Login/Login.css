@@ -11,6 +11,11 @@
     font-size: 32px;
   }
 
+  form {
+    --button-bk-color: rgba(255, 255, 255, 1);
+    display: flex;
+  }
+
   & button {
     margin-left: 12px;
   }

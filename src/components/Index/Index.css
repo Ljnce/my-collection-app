@@ -29,6 +29,7 @@
     gap: 35px;
 
     .mnc-categories__list-button {
+      --button-bk-color: rgba(255, 255, 255, 1);
       width: 100%;
       position: relative;
 
@@ -42,8 +43,8 @@
       }
 
       & button {
+        border-color: transparent;;
         width: 100%;
-        background-color: rgba(255, 255, 255, 1);
         border-radius: 4px;
         color: #000;
         font-size: 30px;

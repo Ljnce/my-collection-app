@@ -1,4 +1,5 @@
 import React, {} from 'react';
+import './Index.css';
 import blackLogoMnc from '../../assets/mnc-logo.png';
 import whiteLogoMnc from '../../assets/mnc-logo-white.png';
 
@@ -23,7 +24,7 @@ export default function App({
               key={index}
               className="mnc-categories__list-button"
             >
-              <button onClick={() => onSelectCategory(category.name)}>{category.name}
+              <button className='mnc-button' onClick={() => onSelectCategory(category.name)}>{category.name}
                 <span>(+{category.count})</span>
                 </button>
             </div>

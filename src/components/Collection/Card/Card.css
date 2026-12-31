@@ -159,7 +159,7 @@
         }
 
         .mnc-button {
-            background-color: var(--secondary-color);
+            --button-bk-color: var(--secondary-color);
             color: #000;
 
             & span {

@@ -20,7 +20,7 @@ export default function CollectionNavbar({
                     <div key={index}>
                         <button 
                             onClick={() => onSelectCategory(category.name)}
-                            className={activeCategory == category.name ? 'active-category' : ''}
+                            className={`mnc-button ${activeCategory == category.name ? 'active-category' : ''}`}
                         >
                             {category.name}
                         </button>

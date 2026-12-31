@@ -7,12 +7,16 @@ type LoginProps = {
 };
 
 export default function Login({ 
-  onSetApiToken,
-  handleError
+    onSetApiToken,
+    handleError
   }: LoginProps) {
+
   const [inputToken, setInputToken] = useState('');
 
-  // 2. Salva la chiave nel telefono quando premi il bottone
+  /*
+    Method that save the token
+    on the browser cache
+  */
   const salvaToken = (e) => {
     try {
       e.preventDefault();
@@ -27,21 +31,23 @@ export default function Login({
 
   return (
     <>
-    <div className='mnc-login'>
-      <h3>Insert your Secret Key</h3>
-      <form onSubmit={salvaToken}>
-          {handleError && <p style={{ color: 'red' }}>{handleError}</p>}
-          <input
-            type="password"
-            placeholder="Incolla il tuo token..."
-            value={inputToken}
-            onChange={(e) => setInputToken(e.target.value)}
-          />
-          <button type="submit"
-            className='mnc-button'
-          >Salva e accedi</button>
-        </form>
-    </div>
+      <div className='mnc-login'>
+        <h3>Insert your secret Key</h3>
+        <form onSubmit={salvaToken}>
+            {handleError && <p style={{ color: 'red' }}>{handleError}</p>}
+            <input
+              type="password"
+              placeholder="Insert token..."
+              value={inputToken}
+              onChange={(e) => setInputToken(e.target.value)}
+            />
+            <button type="submit"
+              className='mnc-button'
+            >
+              Save and login
+            </button>
+          </form>
+      </div>
     </>
   );
 }
