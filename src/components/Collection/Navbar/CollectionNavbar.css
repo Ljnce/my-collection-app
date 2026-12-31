@@ -20,7 +20,7 @@
         width: 100%;
         border-radius: 4px;
         color: #fff;
-        padding: 2px 5px;
+        padding: 2px 8px;
 
         &.active-category {
             background-color: white;
