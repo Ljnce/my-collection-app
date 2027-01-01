@@ -1,0 +1,11 @@
+.mnc-item-form {
+  width: 100%;
+  height: var(--svh);
+
+  & form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+}

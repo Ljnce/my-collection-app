@@ -13,6 +13,7 @@ type MyCollectionData = {
   comingSoon?: string;
   condition: string;
   description: string;
+  id: string;
   imageId?: string;
   lang: string;
   grade?: string;
