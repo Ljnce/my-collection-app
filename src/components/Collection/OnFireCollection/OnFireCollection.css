@@ -19,12 +19,6 @@
         inherits: false;
         initial-value: 80%;
     }
-
-    .mnc-hype-elements {
-        & svg {
-            --increment: 80%;
-        }
-    }
 }
 
 @supports (animation-timeline: view()) {
